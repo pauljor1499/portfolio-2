@@ -1,4 +1,4 @@
-import { Box, Container, Title, Text, Group, Button, Avatar, Badge } from '@mantine/core'
+import { Box, Container, Title, Text, Group, Button, Badge } from '@mantine/core'
 import { IconDownload, IconArrowDown, IconTerminal2 } from '@tabler/icons-react'
 import { profile } from '../data/portfolioData'
 
@@ -18,8 +18,8 @@ export default function Hero() {
       }}
     >
       <Container size="lg" py={80} style={{ position: 'relative', zIndex: 1 }}>
-        <Group justify="space-between" align="center" gap={60} wrap="wrap-reverse">
-          <Box style={{ flex: '1 1 480px', maxWidth: 640 }}>
+        <Group justify="center" align="center">
+          <Box style={{ maxWidth: 680, textAlign: 'center' }}>
             <Badge
               variant="outline"
               color="cyan"
@@ -40,11 +40,11 @@ export default function Hero() {
             <Text fz={{ base: 'lg', sm: 'xl' }} c="gray.3" mt="md" fw={500}>
               {profile.title}
             </Text>
-            <Text c="cyan.4" mt="md" fz="sm" className="mono" style={{ textAlign: 'left' }}>
+            <Text c="cyan.4" mt="md" fz="sm" className="mono">
               $ stack --list {profile.tagline.replace(/ \| /g, ' ')}
             </Text>
 
-            <Group mt={40} gap="md">
+            <Group mt={40} gap="md" justify="center">
               <Button
                 component="a"
                 href={profile.resumeFile}
@@ -76,20 +76,6 @@ export default function Hero() {
                 Learn More
               </Button>
             </Group>
-          </Box>
-
-          <Box className="glow-ring">
-            <Avatar
-              src={profile.photo}
-              alt={profile.name}
-              size={260}
-              radius={999}
-              style={{
-                border: '3px solid #000',
-                outline: '2px solid rgba(10, 247, 235, 0.6)',
-                boxShadow: '0 0 60px rgba(10, 247, 235, 0.35)',
-              }}
-            />
           </Box>
         </Group>
       </Container>
