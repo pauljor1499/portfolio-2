@@ -1,0 +1,90 @@
+import { Box, Container, SimpleGrid, Card, Text, Group, Avatar, Stack, Title, Divider } from '@mantine/core'
+import { IconPhone, IconMapPin, IconBriefcase, IconSchool, IconMail } from '@tabler/icons-react'
+import SectionTitle from './SectionTitle'
+import { profile, techStacks } from '../data/portfolioData'
+
+const infoItems = [
+  { icon: IconPhone, label: 'Phone', value: profile.phone },
+  { icon: IconMapPin, label: 'City', value: profile.city },
+  { icon: IconBriefcase, label: 'Open for', value: profile.openFor },
+  { icon: IconSchool, label: 'Degree', value: profile.degree },
+  { icon: IconMail, label: 'Email', value: profile.email },
+]
+
+export default function About() {
+  return (
+    <Box id="about" py={100} style={{ background: '#000', borderTop: '1px solid rgba(10,247,235,0.08)' }}>
+      <Container size="lg">
+        <SectionTitle eyebrow="About" title="Get to know me" />
+
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing={40}>
+          <Stack align="center" gap="md">
+            <Avatar
+              src={profile.photo}
+              alt={profile.name}
+              size={180}
+              radius={999}
+              style={{ border: '3px solid #000', outline: '2px solid rgba(10,247,235,0.5)', boxShadow: '0 0 30px rgba(10,247,235,0.25)' }}
+            />
+            <Title order={3} c="gray.0">
+              {profile.role}
+            </Title>
+            <Text c="cyan.4" fs="italic" fz="sm" className="mono">
+              {profile.tagline}
+            </Text>
+          </Stack>
+
+          <Box style={{ gridColumn: 'span 2' }} className="about-content">
+            <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+              {infoItems.map(({ icon: Icon, label, value }) => (
+                <Card key={label} padding="sm" radius="md" withBorder bg="dark.8" className="hover-card" style={{ borderColor: 'var(--mantine-color-dark-4)' }}>
+                  <Group gap="sm" wrap="nowrap">
+                    <Icon size={20} color="var(--mantine-color-cyan-4)" style={{ flexShrink: 0 }} />
+                    <div>
+                      <Text fz="xs" c="gray.5" tt="uppercase" fw={600}>
+                        {label}
+                      </Text>
+                      <Text fz="sm" c="gray.2">
+                        {value}
+                      </Text>
+                    </div>
+                  </Group>
+                </Card>
+              ))}
+            </SimpleGrid>
+
+            <Divider my="lg" color="dark.4" />
+
+            <Text c="gray.4" style={{ textAlign: 'justify' }} lh={1.7}>
+              {profile.summary}
+            </Text>
+          </Box>
+        </SimpleGrid>
+
+        <Box mt={80}>
+          <SectionTitle eyebrow="Skills" title="Tech Stacks" mb={40} />
+          <SimpleGrid cols={{ base: 2, xs: 3, sm: 4, md: 6 }} spacing="md">
+            {techStacks.map((tech) => (
+              <Card
+                key={tech.name}
+                padding="md"
+                radius="md"
+                withBorder
+                bg="dark.8"
+                className="hover-card"
+                style={{ borderColor: 'var(--mantine-color-dark-4)' }}
+              >
+                <Stack align="center" gap={8}>
+                  <img src={tech.icon} alt={tech.name} style={{ width: 32, height: 32, objectFit: 'contain' }} />
+                  <Text fz="xs" c="gray.3" fw={500} ta="center">
+                    {tech.name}
+                  </Text>
+                </Stack>
+              </Card>
+            ))}
+          </SimpleGrid>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
