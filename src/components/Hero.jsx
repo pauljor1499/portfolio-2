@@ -1,8 +1,45 @@
+import { useEffect, useState } from 'react'
 import { Box, Container, Title, Text, Group, Button } from "@mantine/core";
 import { IconDownload, IconArrowDown } from "@tabler/icons-react";
 import { profile } from "../data/portfolioData";
 
+const GREETING = "Hi, I'm "
+
+function useTyping(total, { typeSpeed = 90, eraseSpeed = 45, startDelay = 400, holdFull = 2000, holdEmpty = 500 } = {}) {
+  const [count, setCount] = useState(0)
+  const [erasing, setErasing] = useState(false)
+
+  useEffect(() => {
+    let delay
+    let next
+    if (!erasing) {
+      if (count >= total) {
+        delay = holdFull
+        next = () => setErasing(true)
+      } else {
+        delay = count === 0 ? startDelay : typeSpeed
+        next = () => setCount((c) => c + 1)
+      }
+    } else if (count <= 0) {
+      delay = holdEmpty
+      next = () => setErasing(false)
+    } else {
+      delay = eraseSpeed
+      next = () => setCount((c) => c - 1)
+    }
+    const id = setTimeout(next, delay)
+    return () => clearTimeout(id)
+  }, [count, erasing, total, typeSpeed, eraseSpeed, startDelay, holdFull, holdEmpty])
+
+  return count
+}
+
 export default function Hero() {
+  const nameLen = profile.name.length
+  const typed = useTyping(GREETING.length + nameLen)
+  const greetingShown = Math.min(typed, GREETING.length)
+  const nameShown = Math.max(typed - GREETING.length, 0)
+
     return (
         <Box
             id="home"
@@ -21,9 +58,14 @@ export default function Hero() {
                 <Group justify="center" align="center">
                     <Box style={{ maxWidth: 680, textAlign: "center" }}>
                         <Title order={1} fz={{ base: 34, sm: 50 }} lh={1.15} c="gray.0">
-                            Hi, I'm <span className="gradient-text">{profile.name}</span>
-                            <span className="terminal-cursor">&nbsp;</span>
-                        </Title>
+                            <span aria-label={`${GREETING}${profile.name}`}>
+                <span aria-hidden="true">
+                  {GREETING.slice(0, greetingShown)}
+                  <span className="gradient-text">{profile.name.slice(0, nameShown)}</span>
+                  <span className="terminal-cursor">&nbsp;</span>
+                </span>
+              </span>
+            </Title>
                         <Text fz={{ base: "lg", sm: "xl" }} c="gray.3" mt="md" fw={500}>
                             {profile.title}
                         </Text>
