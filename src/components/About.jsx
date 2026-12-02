@@ -18,7 +18,7 @@ export default function About() {
         <SectionTitle eyebrow="About" title="Get to know me" />
 
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing={40}>
-          <Stack align="center" gap="md">
+          <Stack align="center" gap="md" className="reveal reveal-left">
             <Avatar
               src={profile.photo}
               alt={profile.name}
@@ -34,10 +34,10 @@ export default function About() {
             </Text>
           </Stack>
 
-          <Box style={{ gridColumn: 'span 2' }} className="about-content">
+          <Box style={{ gridColumn: 'span 2' }} className="about-content reveal reveal-right">
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-              {infoItems.map(({ icon: Icon, label, value }) => (
-                <Card key={label} padding="sm" radius="md" withBorder bg="dark.8" className="hover-card" style={{ borderColor: 'var(--mantine-color-dark-4)' }}>
+              {infoItems.map(({ icon: Icon, label, value }, i) => (
+                <Card key={label} padding="sm" radius="md" withBorder bg="dark.8" className="hover-card reveal" style={{ borderColor: 'var(--mantine-color-dark-4)', '--d': `${i * 80}ms` }}>
                   <Group gap="sm" wrap="nowrap">
                     <Icon size={20} color="var(--mantine-color-cyan-4)" style={{ flexShrink: 0 }} />
                     <div>
@@ -64,15 +64,15 @@ export default function About() {
         <Box mt={80}>
           <SectionTitle eyebrow="Skills" title="Tech Stacks" mb={40} />
           <SimpleGrid cols={{ base: 2, xs: 3, sm: 4, md: 6 }} spacing="md">
-            {techStacks.map((tech) => (
+            {techStacks.map((tech, i) => (
               <Card
                 key={tech.name}
                 padding="md"
                 radius="md"
                 withBorder
                 bg="dark.8"
-                className="hover-card"
-                style={{ borderColor: 'var(--mantine-color-dark-4)' }}
+                className="hover-card reveal"
+                style={{ borderColor: 'var(--mantine-color-dark-4)', '--d': `${(i % 6) * 60}ms` }}
               >
                 <Stack align="center" gap={8}>
                   <img src={tech.icon} alt={tech.name} style={{ width: 32, height: 32, objectFit: 'contain' }} />

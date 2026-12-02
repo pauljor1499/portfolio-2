@@ -2,7 +2,7 @@ import { Stack, Title, Text, Box } from '@mantine/core'
 
 export default function SectionTitle({ eyebrow, title, mb = 50 }) {
   return (
-    <Stack gap={4} align="center" mb={mb}>
+    <Stack gap={4} align="center" mb={mb} className="reveal">
       {eyebrow && (
         <Text fz="sm" fw={600} c="cyan.4" tt="uppercase" className="mono" style={{ letterSpacing: 3 }}>
           {'// '}

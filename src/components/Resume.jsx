@@ -11,7 +11,7 @@ function EduTimeline({ icon: Icon, heading, items }) {
       </Title>
       <Timeline active={items.length} bulletSize={28} lineWidth={2} color="cyan">
         {items.map((item) => (
-          <Timeline.Item key={item.title} bullet={<Icon size={14} />} title={<Text c="gray.0" fw={600}>{item.title}</Text>}>
+          <Timeline.Item key={item.title} className="reveal" bullet={<Icon size={14} />} title={<Text c="gray.0" fw={600}>{item.title}</Text>}>
             <Text c="cyan.4" fz="sm" fw={600} mt={2} className="mono">
               {item.period}
             </Text>
@@ -48,6 +48,7 @@ export default function Resume() {
               {experience.map((job) => (
                 <Timeline.Item
                   key={job.title + job.period}
+                  className="reveal"
                   bullet={<IconBriefcase size={14} />}
                   title={<Text c="gray.0" fw={600}>{job.title}</Text>}
                 >

@@ -30,7 +30,7 @@ export default function Portfolio() {
 
         <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
           {filtered.map((project, i) => (
-            <Card key={project.title + i} padding="md" radius="md" withBorder bg="dark.8" className="hover-card" style={{ borderColor: 'var(--mantine-color-dark-4)' }}>
+            <Card key={project.title + i} padding="md" radius="md" withBorder bg="dark.8" className="hover-card reveal" style={{ borderColor: 'var(--mantine-color-dark-4)', '--d': `${(i % 3) * 90}ms` }}>
               <Card.Section>
                 <div className="portfolio-img-wrap">
                   <img src={project.img} alt={project.title} loading="lazy" />

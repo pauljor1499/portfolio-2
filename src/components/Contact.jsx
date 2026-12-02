@@ -20,7 +20,7 @@ export default function Contact() {
           {contact.map((item) => {
             const Icon = iconMap[item.icon]
             return (
-              <Card key={item.title} padding="lg" radius="md" withBorder bg="dark.8" className="hover-card" style={{ borderColor: 'var(--mantine-color-dark-4)' }}>
+              <Card key={item.title} padding="lg" radius="md" withBorder bg="dark.8" className="hover-card reveal" style={{ borderColor: 'var(--mantine-color-dark-4)' }}>
                 <Stack align="center" ta="center" gap={6}>
                   <ThemeIcon size={48} radius={999} variant="light" color="cyan" style={{ boxShadow: '0 0 16px rgba(10,247,235,0.25)' }}>
                     <Icon size={24} />

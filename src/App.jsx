@@ -7,10 +7,14 @@ import ResumeFile from './components/ResumeFile'
 import Portfolio from './components/Portfolio'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import ScrollProgress from './components/ScrollProgress'
+import useScrollReveal from './useScrollReveal'
 
 export default function App() {
+  useScrollReveal()
   return (
     <Box style={{ background: '#000', minHeight: '100vh' }}>
+      <ScrollProgress />
       <Navbar />
       <Hero />
       <About />
