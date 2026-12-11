@@ -141,7 +141,7 @@ export default function SimulatorView() {
                 onReset={() => send({ type: 'reset' })}
               />
               <Grid gap="md">
-                <Grid.Col span={{ base: 12, sm: 5 }}>
+                <Grid.Col span={{ base: 12, sm: 6 }}>
                   <DemoApp
                     title={title}
                     onTitle={setTitle}
@@ -151,7 +151,7 @@ export default function SimulatorView() {
                     rejected={run.status === 'done' && !stored(run)}
                   />
                 </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 7 }}>
+                <Grid.Col span={{ base: 12, sm: 6 }}>
                   <EventLog steps={run.steps} index={run.index} />
                 </Grid.Col>
               </Grid>

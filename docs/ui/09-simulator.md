@@ -13,7 +13,7 @@ Opened from the **How It Works** nav link. A frontend-only simulation: nothing i
 | Checks | Red box for problems that block Run, with one-click fixes; collapsed suggestions otherwise |
 | Playback | Run / Resume, Pause, Step, Reset and a "Step n of 8" line; one step every 1.6s, stopped while the tab is hidden |
 | Motion | The active layer glows; a packet travels the active link. Nothing loops while idle |
-| Demo app and log | Add a task (60 characters at most); an empty title is rejected. The log explains each step with an illustrative request or query |
+| Demo app and log | A Desktop / Phone switch shows the app in a browser window or a handset (phone first on narrow screens). Add a task (60 characters at most); an empty title is rejected. The log explains each step with an illustrative request or query |
 | Game | Three recipes, a full-stack challenge, random challenges, seven badges and a progress bar, kept until the view is left |
 | Lifecycle | Eight numbered stages with Previous and Next |
 
@@ -160,45 +160,103 @@ export default function Connector({ forward, back, connected, direction, stepKey
 ### `src/components/simulator/DemoApp.jsx`
 
 ````jsx
-import { Button, Group, List, Text, TextInput } from '@mantine/core'
+import { useState } from 'react'
+import { ActionIcon, SegmentedControl, Text, TextInput } from '@mantine/core'
+import { IconCircleCheck, IconPlus } from '@tabler/icons-react'
 import { MAX_TITLE } from '../../simulator/engine'
 import Panel from './Panel'
 
+const devices = [
+  { value: 'desktop', label: 'Desktop' },
+  { value: 'phone', label: 'Phone' },
+]
+
+// The window or handset around the app. Decoration only.
+function Chrome({ device }) {
+  if (device === 'phone')
+    return (
+      <div className="sim-statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <span className="sim-notch" />
+        <span className="sim-battery" />
+      </div>
+    )
+  return (
+    <div className="sim-titlebar" aria-hidden="true">
+      <span className="sim-dot" />
+      <span className="sim-dot" />
+      <span className="sim-dot" />
+      <span className="sim-address mono">task-manager.demo</span>
+    </div>
+  )
+}
+
 export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected }) {
+  // Starts as the kind of device the visitor is likely holding.
+  const [device, setDevice] = useState(() => (window.matchMedia('(max-width: 48em)').matches ? 'phone' : 'desktop'))
+
   return (
     <Panel title="Task Manager (demo app)">
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (canAdd) onAdd()
-        }}
-      >
-        <Group align="flex-end" gap="xs" mt="sm" wrap="nowrap">
-          <TextInput label="New task" value={title} maxLength={MAX_TITLE} onChange={(event) => onTitle(event.currentTarget.value)} style={{ flex: 1 }} />
-          <Button type="submit" color="cyan" c="#000" disabled={!canAdd}>
-            Add task
-          </Button>
-        </Group>
-      </form>
-      {rejected && (
-        <Text fz="sm" c="red.4" mt="xs" role="alert">
-          Title is required. Nothing was saved.
-        </Text>
-      )}
-      <Text fz="xs" c="gray.5" mt="sm" tt="uppercase" fw={600}>
-        Saved tasks
-      </Text>
-      {tasks.length ? (
-        <List fz="sm" c="gray.2" mt={4} aria-label="Saved tasks">
-          {tasks.map((task) => (
-            <List.Item key={task.id}>{task.title}</List.Item>
-          ))}
-        </List>
-      ) : (
-        <Text fz="sm" c="gray.6">
-          None yet
-        </Text>
-      )}
+      <SegmentedControl size="xs" mt="sm" fullWidth data={devices} value={device} onChange={setDevice} aria-label="Preview device" />
+
+      <div className={`sim-device is-${device}`} data-testid="device">
+        <Chrome device={device} />
+        <div className="sim-screen">
+          <div className="sim-app-header">
+            <Text fw={700} c="gray.0">
+              My Tasks
+            </Text>
+            <Text fz="xs" c="cyan.4" className="mono">
+              {tasks.length} saved
+            </Text>
+          </div>
+
+          <div className="sim-app-list">
+            {tasks.length ? (
+              <ul aria-label="Saved tasks">
+                {tasks.map((task) => (
+                  <li key={task.id}>
+                    <IconCircleCheck size={18} aria-hidden="true" />
+                    <span>{task.title}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Text fz="sm" c="gray.6" ta="center" py="md">
+                No tasks yet
+              </Text>
+            )}
+          </div>
+
+          <form
+            className="sim-app-form"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (canAdd) onAdd()
+            }}
+          >
+            {rejected && (
+              <Text fz="xs" c="red.4" mb={6} role="alert">
+                Title is required. Nothing was saved.
+              </Text>
+            )}
+            <div className="sim-app-row">
+              <TextInput
+                aria-label="New task"
+                placeholder="What needs doing?"
+                value={title}
+                maxLength={MAX_TITLE}
+                radius={device === 'phone' ? 'xl' : 'md'}
+                onChange={(event) => onTitle(event.currentTarget.value)}
+              />
+              <ActionIcon type="submit" size={36} radius="xl" color="cyan" c="#000" disabled={!canAdd} aria-label="Add task">
+                <IconPlus size={18} />
+              </ActionIcon>
+            </div>
+          </form>
+        </div>
+        {device === 'phone' && <span className="sim-homebar" aria-hidden="true" />}
+      </div>
     </Panel>
   )
 }
@@ -618,7 +676,7 @@ export default function SimulatorView() {
                 onReset={() => send({ type: 'reset' })}
               />
               <Grid gap="md">
-                <Grid.Col span={{ base: 12, sm: 5 }}>
+                <Grid.Col span={{ base: 12, sm: 6 }}>
                   <DemoApp
                     title={title}
                     onTitle={setTitle}
@@ -628,7 +686,7 @@ export default function SimulatorView() {
                     rejected={run.status === 'done' && !stored(run)}
                   />
                 </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 7 }}>
+                <Grid.Col span={{ base: 12, sm: 6 }}>
                   <EventLog steps={run.steps} index={run.index} />
                 </Grid.Col>
               </Grid>
@@ -1077,6 +1135,169 @@ export default function ValidationPanel({ errors, hints, onFix }) {
   cursor: pointer;
   font-size: 13px;
   color: #2afaef;
+}
+
+/* demo app: a browser window or a phone around the same app */
+.sim-device {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--mantine-color-dark-4);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(10, 247, 235, 0.12);
+}
+
+.sim-device.is-phone {
+  width: 100%;
+  max-width: 250px;
+  height: 440px;
+  margin-inline: auto;
+  border: 8px solid #26262b;
+  border-radius: 36px;
+}
+
+.sim-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #1a1a1f;
+}
+
+.sim-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #ff5f57;
+}
+
+.sim-dot:nth-child(2) {
+  background: #febc2e;
+}
+
+.sim-dot:nth-child(3) {
+  background: #28c840;
+}
+
+.sim-address {
+  flex: 1;
+  min-width: 0;
+  margin-left: 6px;
+  padding: 2px 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #000;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #868e96;
+}
+
+.sim-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #dee2e6;
+}
+
+.sim-notch {
+  width: 70px;
+  height: 18px;
+  border-radius: 999px;
+  background: #26262b;
+}
+
+.sim-battery {
+  width: 18px;
+  height: 9px;
+  border-radius: 2px;
+  background: #dee2e6;
+}
+
+.sim-homebar {
+  width: 80px;
+  height: 4px;
+  margin: 6px auto;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #5c5f66;
+}
+
+.sim-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sim-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mantine-color-dark-6);
+}
+
+.sim-app-list {
+  flex: 1;
+  height: 150px;
+  min-height: 0;
+  padding: 8px 10px;
+  overflow-y: auto;
+}
+
+.sim-app-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sim-app-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--mantine-color-dark-8);
+  font-size: 14px;
+  color: #e9ecef;
+  overflow-wrap: anywhere;
+  animation: sim-fade 350ms ease both;
+}
+
+.sim-app-list li svg {
+  flex-shrink: 0;
+  color: #2afaef;
+}
+
+.sim-app-form {
+  padding: 10px;
+}
+
+.sim-app-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sim-app-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* a desktop app takes new items above the list; a phone keeps the input near the thumb */
+.sim-device.is-desktop .sim-app-form {
+  order: 1;
+  padding-bottom: 0;
+}
+
+.sim-device.is-desktop .sim-app-list {
+  order: 2;
 }
 
 /* event log */

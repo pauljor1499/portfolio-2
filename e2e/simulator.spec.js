@@ -75,6 +75,16 @@ test('adding a task updates the list and log', async ({ page }) => {
   await expect(page.locator('[data-earned]')).toContainText(['First request'])
 })
 
+test('demo app can be shown as a desktop or a phone', async ({ page }) => {
+  await openSimulator(page)
+  const device = page.getByTestId('device')
+  await expect(device).toHaveClass(/is-desktop/)
+  await page.getByRole('region', { name: 'Task Manager (demo app)' }).getByText('Phone', { exact: true }).click()
+  await expect(device).toHaveClass(/is-phone/)
+  await stepToEnd(page)
+  await expect(saved(page)).toHaveText(['Buy milk'])
+})
+
 test('pause, resume, step and reset', async ({ page }) => {
   await openSimulator(page)
   await button(page, 'Run').click()

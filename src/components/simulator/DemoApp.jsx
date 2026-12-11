@@ -1,42 +1,100 @@
-import { Button, Group, List, Text, TextInput } from '@mantine/core'
+import { useState } from 'react'
+import { ActionIcon, SegmentedControl, Text, TextInput } from '@mantine/core'
+import { IconCircleCheck, IconPlus } from '@tabler/icons-react'
 import { MAX_TITLE } from '../../simulator/engine'
 import Panel from './Panel'
 
+const devices = [
+  { value: 'desktop', label: 'Desktop' },
+  { value: 'phone', label: 'Phone' },
+]
+
+// The window or handset around the app. Decoration only.
+function Chrome({ device }) {
+  if (device === 'phone')
+    return (
+      <div className="sim-statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <span className="sim-notch" />
+        <span className="sim-battery" />
+      </div>
+    )
+  return (
+    <div className="sim-titlebar" aria-hidden="true">
+      <span className="sim-dot" />
+      <span className="sim-dot" />
+      <span className="sim-dot" />
+      <span className="sim-address mono">task-manager.demo</span>
+    </div>
+  )
+}
+
 export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected }) {
+  // Starts as the kind of device the visitor is likely holding.
+  const [device, setDevice] = useState(() => (window.matchMedia('(max-width: 48em)').matches ? 'phone' : 'desktop'))
+
   return (
     <Panel title="Task Manager (demo app)">
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (canAdd) onAdd()
-        }}
-      >
-        <Group align="flex-end" gap="xs" mt="sm" wrap="nowrap">
-          <TextInput label="New task" value={title} maxLength={MAX_TITLE} onChange={(event) => onTitle(event.currentTarget.value)} style={{ flex: 1 }} />
-          <Button type="submit" color="cyan" c="#000" disabled={!canAdd}>
-            Add task
-          </Button>
-        </Group>
-      </form>
-      {rejected && (
-        <Text fz="sm" c="red.4" mt="xs" role="alert">
-          Title is required. Nothing was saved.
-        </Text>
-      )}
-      <Text fz="xs" c="gray.5" mt="sm" tt="uppercase" fw={600}>
-        Saved tasks
-      </Text>
-      {tasks.length ? (
-        <List fz="sm" c="gray.2" mt={4} aria-label="Saved tasks">
-          {tasks.map((task) => (
-            <List.Item key={task.id}>{task.title}</List.Item>
-          ))}
-        </List>
-      ) : (
-        <Text fz="sm" c="gray.6">
-          None yet
-        </Text>
-      )}
+      <SegmentedControl size="xs" mt="sm" fullWidth data={devices} value={device} onChange={setDevice} aria-label="Preview device" />
+
+      <div className={`sim-device is-${device}`} data-testid="device">
+        <Chrome device={device} />
+        <div className="sim-screen">
+          <div className="sim-app-header">
+            <Text fw={700} c="gray.0">
+              My Tasks
+            </Text>
+            <Text fz="xs" c="cyan.4" className="mono">
+              {tasks.length} saved
+            </Text>
+          </div>
+
+          <div className="sim-app-list">
+            {tasks.length ? (
+              <ul aria-label="Saved tasks">
+                {tasks.map((task) => (
+                  <li key={task.id}>
+                    <IconCircleCheck size={18} aria-hidden="true" />
+                    <span>{task.title}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Text fz="sm" c="gray.6" ta="center" py="md">
+                No tasks yet
+              </Text>
+            )}
+          </div>
+
+          <form
+            className="sim-app-form"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (canAdd) onAdd()
+            }}
+          >
+            {rejected && (
+              <Text fz="xs" c="red.4" mb={6} role="alert">
+                Title is required. Nothing was saved.
+              </Text>
+            )}
+            <div className="sim-app-row">
+              <TextInput
+                aria-label="New task"
+                placeholder="What needs doing?"
+                value={title}
+                maxLength={MAX_TITLE}
+                radius={device === 'phone' ? 'xl' : 'md'}
+                onChange={(event) => onTitle(event.currentTarget.value)}
+              />
+              <ActionIcon type="submit" size={36} radius="xl" color="cyan" c="#000" disabled={!canAdd} aria-label="Add task">
+                <IconPlus size={18} />
+              </ActionIcon>
+            </div>
+          </form>
+        </div>
+        {device === 'phone' && <span className="sim-homebar" aria-hidden="true" />}
+      </div>
     </Panel>
   )
 }
