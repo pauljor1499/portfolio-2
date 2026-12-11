@@ -6,6 +6,7 @@ All text and links come from `src/data/portfolioData.js`. This includes personal
 
 - `public/favicon.jpg`
 - `public/files/Paul_Jor_Resume.pdf`
+- `public/img/og.jpg`
 - `public/img/portfolio/api-tests/cover.svg`
 - `public/img/portfolio/banking-design/cover.svg`
 - `public/img/portfolio/booking/cover.svg`

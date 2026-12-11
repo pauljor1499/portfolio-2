@@ -44,7 +44,7 @@ It animates even when the visitor asks for reduced motion. This is intentional.
 
 ````jsx
 import { useEffect, useState } from 'react'
-import { Box, Container, Title, Text, Group, Button } from "@mantine/core";
+import { Box, Container, Title, Text, Group, Button, VisuallyHidden } from "@mantine/core";
 import { IconDownload, IconArrowDown } from "@tabler/icons-react";
 import { profile } from "../data/portfolioData";
 import HeroBackground from "./HeroBackground";
@@ -105,7 +105,9 @@ export default function Hero() {
                 <Group justify="center" align="center">
                     <Box style={{ maxWidth: 680, textAlign: "center" }}>
                         <Title order={1} fz={{ base: 34, sm: 50 }} lh={1.15} c="gray.0">
-                            <span aria-label={`${GREETING}${profile.name}`}>
+                            {/* Full text for screen readers and search engines; the typed copy is decoration. */}
+                            <VisuallyHidden>{`${GREETING}${profile.name}`}</VisuallyHidden>
+                            <span>
                 <span aria-hidden="true">
                   {GREETING.slice(0, greetingShown)}
                   <span className="gradient-text">{profile.name.slice(0, nameShown)}</span>

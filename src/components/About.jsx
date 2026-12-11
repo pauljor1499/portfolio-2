@@ -25,7 +25,7 @@ export default function About() {
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing={40}>
           <Stack align="center" gap="md" className="reveal reveal-left">
             <div className="photo-frame">
-              <img src={profile.photo} alt={profile.name} />
+              <img src={profile.photo} alt={`${profile.name}, ${profile.role}`} width={640} height={640} />
             </div>
             <Title order={3} c="gray.0">
               {profile.role}

@@ -52,7 +52,7 @@ export default function Services() {
           })}
         </SimpleGrid>
 
-        <Center mt={40} className="reveal">
+        <Center mt={40}>
           <Button component="a" href="#contact" color="cyan" c="#000" fw={700}>
             Get in touch
           </Button>

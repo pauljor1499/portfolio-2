@@ -35,6 +35,10 @@ Container `lg` is 1140px wide. Body line height is 1.55.
 
 Space Grotesk (300 to 700) for text and headings; JetBrains Mono (400, 500, 600) for anything with the `mono` class. Both load from Google Fonts in `index.html`.
 
+## Search and sharing
+
+`index.html` holds the title, description and social tags. `seo.js` adds the structured data and writes `robots.txt`. The public address set in `vite.config.js` (or `VITE_SITE_URL`) also gives the canonical link, the sharing image address (`public/img/og.jpg`, 1200 x 630) and `sitemap.xml`.
+
 ## Note on the CSS
 
 `index.css` also holds `.glow-ring` and `.scanline`, which nothing uses. `.grid-bg` draws a grid that does **not** show, because the hero's inline `background` replaces it. Keep all of it as written to match the current page.
@@ -78,16 +82,80 @@ Space Grotesk (300 to 700) for text and headings; JetBrains Mono (400, 500, 600)
 ### `vite.config.js`
 
 ````js
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import seo from "./seo.js";
+
+// The public address, used for search and sharing tags. VITE_SITE_URL overrides it.
+const SITE_URL = "https://pauljor.pages.dev";
 
 // https://vite.dev/config/
-export default defineConfig({
-    plugins: [react()],
+export default defineConfig(({ mode }) => ({
+    plugins: [react(), seo(loadEnv(mode, process.cwd(), "VITE_").VITE_SITE_URL || SITE_URL)],
     server: {
         open: true,
     },
-});
+}));
+````
+
+### `seo.js`
+
+````js
+// Structured data, address-dependent tags, robots.txt and sitemap.xml.
+// The web address comes from VITE_SITE_URL. Without it, nothing that needs an address is written.
+import { profile } from './src/data/portfolioData.js'
+
+export default function seo(siteUrl) {
+  const base = (siteUrl ?? '').trim().replace(/\/+$/, '')
+  const at = (path) => `${base}${path}`
+
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.role,
+    address: { '@type': 'PostalAddress', addressLocality: 'Davao City', addressCountry: 'PH' },
+    sameAs: [profile.github],
+    knowsAbout: ['React', 'Angular', 'Vue.js', 'Python', 'FastAPI', 'Node.js', 'NestJS', 'PostgreSQL', 'MongoDB', 'Docker', 'Playwright'],
+    ...(base && { url: at('/'), image: at(profile.photo) }),
+  }
+
+  const meta = (key, name, content) => ({ tag: 'meta', attrs: { [key]: name, content }, injectTo: 'head' })
+
+  return {
+    name: 'portfolio-seo',
+
+    transformIndexHtml() {
+      const tags = [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(person), injectTo: 'head' }]
+      if (base)
+        tags.push(
+          { tag: 'link', attrs: { rel: 'canonical', href: at('/') }, injectTo: 'head' },
+          meta('property', 'og:url', at('/')),
+          meta('property', 'og:image', at('/img/og.jpg')),
+          meta('property', 'og:image:width', '1200'),
+          meta('property', 'og:image:height', '630'),
+          meta('property', 'og:image:alt', `${profile.name}, ${profile.role}`),
+          meta('name', 'twitter:image', at('/img/og.jpg')),
+        )
+      return tags
+    },
+
+    generateBundle() {
+      const robots = ['User-agent: *', 'Allow: /', ...(base ? ['', `Sitemap: ${at('/sitemap.xml')}`] : []), ''].join('\n')
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots })
+      if (!base) {
+        this.warn('VITE_SITE_URL is not set: no canonical link, preview image address or sitemap.xml.')
+        return
+      }
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${at('/')}</loc></url>
+</urlset>
+`
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap })
+    },
+  }
+}
 ````
 
 ### `index.html`
@@ -99,14 +167,20 @@ export default defineConfig({
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Paul Jor - Full-stack Developer Portfolio" />
+    <meta name="description" content="Full-stack developer in Davao City, Philippines. I build, test and deploy web apps with React, FastAPI, Node.js and Docker. Open to remote work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paul Jor" />
+    <meta property="og:title" content="Paul Jor | Full-Stack Developer" />
+    <meta property="og:description" content="I build, test and deploy web apps with React, FastAPI, Node.js and Docker." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>Paul Jor | Portfolio</title>
+    <title>Paul Jor | Full-Stack Developer in Davao City, Philippines</title>
   </head>
   <body>
     <div id="root"></div>
