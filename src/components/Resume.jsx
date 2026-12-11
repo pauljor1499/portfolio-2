@@ -1,5 +1,6 @@
-import { Box, Container, SimpleGrid, Timeline, Text, Title, List, Stack } from '@mantine/core'
-import { IconSchool, IconCertificate, IconBriefcase } from '@tabler/icons-react'
+import { useRef, useState } from 'react'
+import { Box, Button, Container, SimpleGrid, Timeline, Text, Title, List, Stack } from '@mantine/core'
+import { IconSchool, IconCertificate, IconBriefcase, IconChevronDown, IconChevronUp } from '@tabler/icons-react'
 import SectionTitle from './SectionTitle'
 import { education, certificates, experience } from '../data/portfolioData'
 
@@ -28,6 +29,62 @@ function EduTimeline({ icon: Icon, heading, items }) {
   )
 }
 
+// What shows before "See more".
+const FEW_JOBS = 2
+const FEW_BULLETS = 3
+
+function Experience() {
+  const [all, setAll] = useState(false)
+  const column = useRef(null)
+  const jobs = all ? experience : experience.slice(0, FEW_JOBS)
+
+  const toggle = () => {
+    // Closing removes a lot of page above the button, so go back to the start of the list.
+    if (all) column.current.scrollIntoView({ block: 'start' })
+    setAll(!all)
+  }
+
+  return (
+    <Stack gap="lg" ref={column} style={{ scrollMarginTop: 80 }}>
+      <Title order={3} fz="lg" c="gray.0" className="mono">
+        Professional Experience
+      </Title>
+      <Timeline active={jobs.length} bulletSize={28} lineWidth={2} color="cyan">
+        {jobs.map((job) => (
+          <Timeline.Item
+            key={job.title + job.period}
+            className="reveal"
+            bullet={<IconBriefcase size={14} />}
+            title={<Text c="gray.0" fw={600}>{job.title}</Text>}
+          >
+            <Text c="cyan.4" fz="sm" fw={600} mt={2} className="mono">
+              {job.period}
+            </Text>
+            <Text c="gray.5" fz="sm" fs="italic" mt={2}>
+              {job.place}
+            </Text>
+            <List c="gray.4" fz="sm" mt={8} spacing={4} size="sm">
+              {(all ? job.bullets : job.bullets.slice(0, FEW_BULLETS)).map((b, i) => (
+                <List.Item key={i}>{b}</List.Item>
+              ))}
+            </List>
+          </Timeline.Item>
+        ))}
+      </Timeline>
+      <Button
+        variant="outline"
+        color="cyan.4"
+        style={{ alignSelf: 'flex-start' }}
+        aria-expanded={all}
+        rightSection={all ? <IconChevronUp size={16} /> : <IconChevronDown size={16} />}
+        onClick={toggle}
+      >
+        {all ? 'See less' : 'See more'}
+      </Button>
+    </Stack>
+  )
+}
+
 export default function Resume() {
   return (
     <Box id="resume" py={100} style={{ background: '#000' }}>
@@ -40,33 +97,7 @@ export default function Resume() {
             <EduTimeline icon={IconCertificate} heading="Certificates" items={certificates} />
           </Stack>
 
-          <Stack gap="lg">
-            <Title order={3} fz="lg" c="gray.0" className="mono">
-              Professional Experience
-            </Title>
-            <Timeline active={experience.length} bulletSize={28} lineWidth={2} color="cyan">
-              {experience.map((job) => (
-                <Timeline.Item
-                  key={job.title + job.period}
-                  className="reveal"
-                  bullet={<IconBriefcase size={14} />}
-                  title={<Text c="gray.0" fw={600}>{job.title}</Text>}
-                >
-                  <Text c="cyan.4" fz="sm" fw={600} mt={2} className="mono">
-                    {job.period}
-                  </Text>
-                  <Text c="gray.5" fz="sm" fs="italic" mt={2}>
-                    {job.place}
-                  </Text>
-                  <List c="gray.4" fz="sm" mt={8} spacing={4} size="sm">
-                    {job.bullets.map((b, i) => (
-                      <List.Item key={i}>{b}</List.Item>
-                    ))}
-                  </List>
-                </Timeline.Item>
-              ))}
-            </Timeline>
-          </Stack>
+          <Experience />
         </SimpleGrid>
       </Container>
     </Box>
