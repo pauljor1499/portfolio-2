@@ -75,12 +75,15 @@ test('adding a task updates the list and log', async ({ page }) => {
   await expect(page.locator('[data-earned]')).toContainText(['First request'])
 })
 
-test('demo app can be shown as a desktop or a phone', async ({ page }) => {
+test('demo app can be shown as a desktop, a tablet or a phone', async ({ page }) => {
   await openSimulator(page)
   const device = page.getByTestId('device')
+  const panel = page.getByRole('region', { name: 'Task Manager (demo app)' })
   await expect(device).toHaveClass(/is-desktop/)
-  await page.getByRole('region', { name: 'Task Manager (demo app)' }).getByText('Phone', { exact: true }).click()
-  await expect(device).toHaveClass(/is-phone/)
+  for (const name of ['Tablet', 'Phone']) {
+    await panel.getByText(name, { exact: true }).click()
+    await expect(device).toHaveClass(new RegExp(`is-${name.toLowerCase()}`))
+  }
   await stepToEnd(page)
   await expect(saved(page)).toHaveText(['Buy milk'])
 })

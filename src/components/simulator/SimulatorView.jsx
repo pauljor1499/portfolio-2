@@ -93,26 +93,25 @@ export default function SimulatorView() {
           </Badge>
         </Stack>
 
-        <Grid gap="md">
+        <GamePanel
+          selection={selection}
+          challenge={challenge}
+          facts={facts}
+          onRecipe={(recipe) => change(recipe.technologies)}
+          onFullStack={() => startChallenge(fullStackChallenge)}
+          onRandom={() => startChallenge(pickChallenge(challenge?.id))}
+        />
+
+        <Grid gap="md" mt="md">
           <Grid.Col span={{ base: 12, md: 4 }}>
-            <Stack gap="md">
-              <GamePanel
-                selection={selection}
-                challenge={challenge}
-                facts={facts}
-                onRecipe={(recipe) => change(recipe.technologies)}
-                onFullStack={() => startChallenge(fullStackChallenge)}
-                onRandom={() => startChallenge(pickChallenge(challenge?.id))}
-              />
-              <TechPalette
-                selection={selection}
-                notice={notice}
-                onToggle={(id) => {
-                  const result = toggle(selection, id)
-                  change(result.selection, result.notice)
-                }}
-              />
-            </Stack>
+            <TechPalette
+              selection={selection}
+              notice={notice}
+              onToggle={(id) => {
+                const result = toggle(selection, id)
+                change(result.selection, result.notice)
+              }}
+            />
           </Grid.Col>
 
           <Grid.Col span={{ base: 12, md: 8 }}>
@@ -132,32 +131,35 @@ export default function SimulatorView() {
                   change(result.selection, result.notice)
                 }}
               />
-              <PlaybackControls
-                run={run}
-                blocked={blocked}
-                onRun={() => (run.status === 'paused' ? send({ type: 'play' }) : submit())}
-                onPause={() => send({ type: 'pause' })}
-                onStep={() => (active ? send({ type: 'step' }) : submit(true))}
-                onReset={() => send({ type: 'reset' })}
-              />
-              <Grid gap="md">
-                <Grid.Col span={{ base: 12, sm: 6 }}>
-                  <DemoApp
-                    title={title}
-                    onTitle={setTitle}
-                    onAdd={() => submit()}
-                    canAdd={!blocked && !active}
-                    tasks={run.tasks}
-                    rejected={run.status === 'done' && !stored(run)}
-                  />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 6 }}>
-                  <EventLog steps={run.steps} index={run.index} />
-                </Grid.Col>
-              </Grid>
             </Stack>
           </Grid.Col>
         </Grid>
+
+        <Stack gap="md" mt="md">
+          <PlaybackControls
+            run={run}
+            blocked={blocked}
+            onRun={() => (run.status === 'paused' ? send({ type: 'play' }) : submit())}
+            onPause={() => send({ type: 'pause' })}
+            onStep={() => (active ? send({ type: 'step' }) : submit(true))}
+            onReset={() => send({ type: 'reset' })}
+          />
+          <Grid gap="md" className="sim-live">
+            <Grid.Col span={{ base: 12, sm: 6 }}>
+              <DemoApp
+                title={title}
+                onTitle={setTitle}
+                onAdd={() => submit()}
+                canAdd={!blocked && !active}
+                tasks={run.tasks}
+                rejected={run.status === 'done' && !stored(run)}
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, sm: 6 }}>
+              <EventLog steps={run.steps} index={run.index} />
+            </Grid.Col>
+          </Grid>
+        </Stack>
 
         <Lifecycle />
       </Container>

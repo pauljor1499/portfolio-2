@@ -7,13 +7,13 @@ Opened from the **How It Works** nav link. A frontend-only simulation: nothing i
 | Element | Look and behaviour |
 | --- | --- |
 | Header | Eyebrow `// Interactive`, h1 **How Web Development Works**, one sentence, yellow outline notice |
-| Layout | From 992px: a third for recipes, challenges and technologies; two thirds for the canvas and demo. Below that, one column |
+| Layout | Recipes and challenges strip; then technologies (a third) beside the canvas (two thirds); then playback controls and, side by side from 768px, the demo app and event log, each 560px tall (440px stacked). One column on small screens |
 | Technologies | 21 toggle chips in four groups. Picking a second framework, language, backend framework or database replaces the first and says why |
 | Canvas | Testing on top, then Frontend, API and Database joined by labelled two-way links, then Deployment. Stacked below 768px. Each technology opens a details dialog |
 | Checks | Red box for problems that block Run, with one-click fixes; collapsed suggestions otherwise |
 | Playback | Run / Resume, Pause, Step, Reset and a "Step n of 8" line; one step every 1.6s, stopped while the tab is hidden |
 | Motion | The active layer glows; a packet travels the active link. Nothing loops while idle |
-| Demo app and log | A Desktop / Phone switch shows the app in a browser window or a handset (phone first on narrow screens). Add a task (60 characters at most); an empty title is rejected. The log explains each step with an illustrative request or query |
+| Demo app and log | A Desktop / Tablet / Phone switch shows the app in a browser window, a tablet or a handset (phone first on narrow screens). Add a task (60 characters at most); an empty title is rejected. The log explains each step with an illustrative request or query |
 | Game | Three recipes, a full-stack challenge, random challenges, seven badges and a progress bar, kept until the view is left |
 | Lifecycle | Eight numbered stages with Previous and Next |
 
@@ -168,16 +168,17 @@ import Panel from './Panel'
 
 const devices = [
   { value: 'desktop', label: 'Desktop' },
+  { value: 'tablet', label: 'Tablet' },
   { value: 'phone', label: 'Phone' },
 ]
 
-// The window or handset around the app. Decoration only.
+// The window, tablet or handset around the app. Decoration only.
 function Chrome({ device }) {
-  if (device === 'phone')
+  if (device !== 'desktop')
     return (
       <div className="sim-statusbar" aria-hidden="true">
         <span>9:41</span>
-        <span className="sim-notch" />
+        <span className={device === 'phone' ? 'sim-notch' : 'sim-camera'} />
         <span className="sim-battery" />
       </div>
     )
@@ -246,7 +247,7 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
                 placeholder="What needs doing?"
                 value={title}
                 maxLength={MAX_TITLE}
-                radius={device === 'phone' ? 'xl' : 'md'}
+                radius={device === 'desktop' ? 'md' : 'xl'}
                 onChange={(event) => onTitle(event.currentTarget.value)}
               />
               <ActionIcon type="submit" size={36} radius="xl" color="cyan" c="#000" disabled={!canAdd} aria-label="Add task">
@@ -255,7 +256,7 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
             </div>
           </form>
         </div>
-        {device === 'phone' && <span className="sim-homebar" aria-hidden="true" />}
+        {device !== 'desktop' && <span className="sim-homebar" aria-hidden="true" />}
       </div>
     </Panel>
   )
@@ -288,10 +289,10 @@ export default function EventLog({ steps, index }) {
         <ol>
           {shown.map((step, i) => (
             <li key={step.id} className={i === index ? 'is-current' : undefined}>
-              <Text fz="sm" fw={600} c="gray.0">
+              <Text fz="md" fw={600} c="gray.0">
                 {i + 1}. {step.label}
               </Text>
-              <Text fz="sm" c="gray.4">
+              <Text fz="md" c="gray.4">
                 {step.text}
               </Text>
               <pre className="mono">{step.snippet}</pre>
@@ -310,7 +311,7 @@ export default function EventLog({ steps, index }) {
 ### `src/components/simulator/GamePanel.jsx`
 
 ````jsx
-import { Badge, Button, Group, Progress, Stack, Text } from '@mantine/core'
+import { Badge, Button, Grid, Group, Progress, Text } from '@mantine/core'
 import { badges, fullStackChallenge } from '../../data/simulator/challenges'
 import { recipes } from '../../data/simulator/recipes'
 import { isMet, progress } from '../../simulator/game'
@@ -325,83 +326,87 @@ export default function GamePanel({ selection, challenge, facts, onRecipe, onFul
   const next = badges.find((badge) => !earned.includes(badge.id))
 
   return (
-    <Stack gap="md">
-      <Panel title="Recipes">
-        <Group gap="xs" mt="sm">
-          {recipes.map((recipe) => (
-            <Button
-              key={recipe.id}
-              size="xs"
-              color="cyan"
-              variant={current === recipe ? 'filled' : 'default'}
-              c={current === recipe ? '#000' : undefined}
-              aria-pressed={current === recipe}
-              onClick={() => onRecipe(recipe)}
-            >
-              {recipe.name}
-            </Button>
-          ))}
-        </Group>
-        <Text fz="xs" c="gray.5" mt={6} mih={18}>
-          {current ? current.origin : 'Your own combination'}
-        </Text>
-      </Panel>
-
-      <Panel title="Challenges">
-        <Group gap="xs" mt="sm">
-          <Button size="xs" variant="outline" color="cyan.4" onClick={onFullStack}>
-            {fullStackChallenge.title}
-          </Button>
-          <Button size="xs" variant="outline" color="cyan.4" onClick={onRandom}>
-            Random challenge
-          </Button>
-        </Group>
-        {challenge && (
-          <div role="status">
-            <Text fz="sm" fw={600} c="gray.0" mt="sm">
-              {challenge.title}
-            </Text>
-            <Text fz="sm" c="gray.4">
-              {challenge.goal}
-            </Text>
-            <Text fz="sm" c={met ? 'teal.4' : 'yellow.4'}>
-              {met ? '✓ Challenge complete' : 'Not there yet'}
-            </Text>
-          </div>
-        )}
-        <Group justify="space-between" mt="md" mb={4}>
-          <Text fz="xs" c="gray.5">
-            Progress
-          </Text>
-          <Text fz="xs" c="gray.5">
-            {earned.length} of {badges.length} badges
-          </Text>
-        </Group>
-        <Progress value={percent} color="cyan" aria-label="Progress" />
-        <Group gap={6} mt="sm">
-          {badges.map((badge) => {
-            const has = earned.includes(badge.id)
-            return (
-              <Badge
-                key={badge.id}
-                tt="none"
-                variant={has ? 'filled' : 'outline'}
-                color={has ? 'cyan' : 'gray'}
-                c={has ? '#000' : undefined}
-                data-earned={has || undefined}
-                title={badge.how}
-                aria-label={`${badge.name}: ${has ? 'earned' : badge.how}`}
+    <Grid gap="md">
+      <Grid.Col span={{ base: 12, md: 4 }}>
+        <Panel title="Recipes" h="100%">
+          <Group gap="xs" mt="sm">
+            {recipes.map((recipe) => (
+              <Button
+                key={recipe.id}
+                size="xs"
+                color="cyan"
+                variant={current === recipe ? 'filled' : 'default'}
+                c={current === recipe ? '#000' : undefined}
+                aria-pressed={current === recipe}
+                onClick={() => onRecipe(recipe)}
               >
-                {badge.name}
-              </Badge>
-            )
-          })}
-        </Group>
-        <Text fz="xs" c="gray.5" mt="xs">
-          {next ? `Next badge, ${next.name}: ${next.how.toLowerCase()}.` : 'You earned every badge.'}
-        </Text>
-      </Panel>
-    </Stack>
+                {recipe.name}
+              </Button>
+            ))}
+          </Group>
+          <Text fz="xs" c="gray.5" mt={6} mih={18}>
+            {current ? current.origin : 'Your own combination'}
+          </Text>
+        </Panel>
+      </Grid.Col>
+
+      <Grid.Col span={{ base: 12, md: 8 }}>
+        <Panel title="Challenges" h="100%">
+          <Group gap="xs" mt="sm">
+            <Button size="xs" variant="outline" color="cyan.4" onClick={onFullStack}>
+              {fullStackChallenge.title}
+            </Button>
+            <Button size="xs" variant="outline" color="cyan.4" onClick={onRandom}>
+              Random challenge
+            </Button>
+          </Group>
+          {challenge && (
+            <div role="status">
+              <Text fz="sm" fw={600} c="gray.0" mt="sm">
+                {challenge.title}
+              </Text>
+              <Text fz="sm" c="gray.4">
+                {challenge.goal}
+              </Text>
+              <Text fz="sm" c={met ? 'teal.4' : 'yellow.4'}>
+                {met ? '✓ Challenge complete' : 'Not there yet'}
+              </Text>
+            </div>
+          )}
+          <Group justify="space-between" mt="md" mb={4}>
+            <Text fz="xs" c="gray.5">
+              Progress
+            </Text>
+            <Text fz="xs" c="gray.5">
+              {earned.length} of {badges.length} badges
+            </Text>
+          </Group>
+          <Progress value={percent} color="cyan" aria-label="Progress" />
+          <Group gap={6} mt="sm">
+            {badges.map((badge) => {
+              const has = earned.includes(badge.id)
+              return (
+                <Badge
+                  key={badge.id}
+                  tt="none"
+                  variant={has ? 'filled' : 'outline'}
+                  color={has ? 'cyan' : 'gray'}
+                  c={has ? '#000' : undefined}
+                  data-earned={has || undefined}
+                  title={badge.how}
+                  aria-label={`${badge.name}: ${has ? 'earned' : badge.how}`}
+                >
+                  {badge.name}
+                </Badge>
+              )
+            })}
+          </Group>
+          <Text fz="xs" c="gray.5" mt="xs">
+            {next ? `Next badge, ${next.name}: ${next.how.toLowerCase()}.` : 'You earned every badge.'}
+          </Text>
+        </Panel>
+      </Grid.Col>
+    </Grid>
   )
 }
 ````
@@ -628,26 +633,25 @@ export default function SimulatorView() {
           </Badge>
         </Stack>
 
-        <Grid gap="md">
+        <GamePanel
+          selection={selection}
+          challenge={challenge}
+          facts={facts}
+          onRecipe={(recipe) => change(recipe.technologies)}
+          onFullStack={() => startChallenge(fullStackChallenge)}
+          onRandom={() => startChallenge(pickChallenge(challenge?.id))}
+        />
+
+        <Grid gap="md" mt="md">
           <Grid.Col span={{ base: 12, md: 4 }}>
-            <Stack gap="md">
-              <GamePanel
-                selection={selection}
-                challenge={challenge}
-                facts={facts}
-                onRecipe={(recipe) => change(recipe.technologies)}
-                onFullStack={() => startChallenge(fullStackChallenge)}
-                onRandom={() => startChallenge(pickChallenge(challenge?.id))}
-              />
-              <TechPalette
-                selection={selection}
-                notice={notice}
-                onToggle={(id) => {
-                  const result = toggle(selection, id)
-                  change(result.selection, result.notice)
-                }}
-              />
-            </Stack>
+            <TechPalette
+              selection={selection}
+              notice={notice}
+              onToggle={(id) => {
+                const result = toggle(selection, id)
+                change(result.selection, result.notice)
+              }}
+            />
           </Grid.Col>
 
           <Grid.Col span={{ base: 12, md: 8 }}>
@@ -667,32 +671,35 @@ export default function SimulatorView() {
                   change(result.selection, result.notice)
                 }}
               />
-              <PlaybackControls
-                run={run}
-                blocked={blocked}
-                onRun={() => (run.status === 'paused' ? send({ type: 'play' }) : submit())}
-                onPause={() => send({ type: 'pause' })}
-                onStep={() => (active ? send({ type: 'step' }) : submit(true))}
-                onReset={() => send({ type: 'reset' })}
-              />
-              <Grid gap="md">
-                <Grid.Col span={{ base: 12, sm: 6 }}>
-                  <DemoApp
-                    title={title}
-                    onTitle={setTitle}
-                    onAdd={() => submit()}
-                    canAdd={!blocked && !active}
-                    tasks={run.tasks}
-                    rejected={run.status === 'done' && !stored(run)}
-                  />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 6 }}>
-                  <EventLog steps={run.steps} index={run.index} />
-                </Grid.Col>
-              </Grid>
             </Stack>
           </Grid.Col>
         </Grid>
+
+        <Stack gap="md" mt="md">
+          <PlaybackControls
+            run={run}
+            blocked={blocked}
+            onRun={() => (run.status === 'paused' ? send({ type: 'play' }) : submit())}
+            onPause={() => send({ type: 'pause' })}
+            onStep={() => (active ? send({ type: 'step' }) : submit(true))}
+            onReset={() => send({ type: 'reset' })}
+          />
+          <Grid gap="md" className="sim-live">
+            <Grid.Col span={{ base: 12, sm: 6 }}>
+              <DemoApp
+                title={title}
+                onTitle={setTitle}
+                onAdd={() => submit()}
+                canAdd={!blocked && !active}
+                tasks={run.tasks}
+                rejected={run.status === 'done' && !stored(run)}
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, sm: 6 }}>
+              <EventLog steps={run.steps} index={run.index} />
+            </Grid.Col>
+          </Grid>
+        </Stack>
 
         <Lifecycle />
       </Container>
@@ -1137,8 +1144,19 @@ export default function ValidationPanel({ errors, hints, onFix }) {
   color: #2afaef;
 }
 
+/* demo app and event log: two large panels side by side, the same height */
+.sim-live {
+  --sim-live-height: 560px;
+}
+
+.sim-live .sim-panel {
+  height: 100%;
+}
+
 /* demo app: a browser window or a phone around the same app */
 .sim-device {
+  height: var(--sim-live-height);
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   margin-top: 12px;
@@ -1151,11 +1169,25 @@ export default function ValidationPanel({ errors, hints, onFix }) {
 
 .sim-device.is-phone {
   width: 100%;
-  max-width: 250px;
-  height: 440px;
+  max-width: 300px;
   margin-inline: auto;
   border: 8px solid #26262b;
   border-radius: 36px;
+}
+
+.sim-device.is-tablet {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  border: 14px solid #26262b;
+  border-radius: 28px;
+}
+
+.sim-camera {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #5c5f66;
 }
 
 .sim-titlebar {
@@ -1245,7 +1277,6 @@ export default function ValidationPanel({ errors, hints, onFix }) {
 
 .sim-app-list {
   flex: 1;
-  height: 150px;
   min-height: 0;
   padding: 8px 10px;
   overflow-y: auto;
@@ -1265,7 +1296,7 @@ export default function ValidationPanel({ errors, hints, onFix }) {
   padding: 8px 10px;
   border-radius: 10px;
   background: var(--mantine-color-dark-8);
-  font-size: 14px;
+  font-size: 16px;
   color: #e9ecef;
   overflow-wrap: anywhere;
   animation: sim-fade 350ms ease both;
@@ -1302,9 +1333,16 @@ export default function ValidationPanel({ errors, hints, onFix }) {
 
 /* event log */
 .sim-log {
-  height: 300px;
+  height: var(--sim-live-height, 560px);
   overflow-y: auto;
-  margin-top: 10px;
+  margin-top: 12px;
+}
+
+/* stacked on small screens, so shorter */
+@media (max-width: 47.99em) {
+  .sim-live {
+    --sim-live-height: 440px;
+  }
 }
 
 .sim-log ol {
@@ -1325,7 +1363,7 @@ export default function ValidationPanel({ errors, hints, onFix }) {
 
 .sim-log pre {
   margin: 4px 0 0;
-  font-size: 11.5px;
+  font-size: 13px;
   color: #2afaef;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -21,10 +21,10 @@ export default function EventLog({ steps, index }) {
         <ol>
           {shown.map((step, i) => (
             <li key={step.id} className={i === index ? 'is-current' : undefined}>
-              <Text fz="sm" fw={600} c="gray.0">
+              <Text fz="md" fw={600} c="gray.0">
                 {i + 1}. {step.label}
               </Text>
-              <Text fz="sm" c="gray.4">
+              <Text fz="md" c="gray.4">
                 {step.text}
               </Text>
               <pre className="mono">{step.snippet}</pre>

@@ -6,16 +6,17 @@ import Panel from './Panel'
 
 const devices = [
   { value: 'desktop', label: 'Desktop' },
+  { value: 'tablet', label: 'Tablet' },
   { value: 'phone', label: 'Phone' },
 ]
 
-// The window or handset around the app. Decoration only.
+// The window, tablet or handset around the app. Decoration only.
 function Chrome({ device }) {
-  if (device === 'phone')
+  if (device !== 'desktop')
     return (
       <div className="sim-statusbar" aria-hidden="true">
         <span>9:41</span>
-        <span className="sim-notch" />
+        <span className={device === 'phone' ? 'sim-notch' : 'sim-camera'} />
         <span className="sim-battery" />
       </div>
     )
@@ -84,7 +85,7 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
                 placeholder="What needs doing?"
                 value={title}
                 maxLength={MAX_TITLE}
-                radius={device === 'phone' ? 'xl' : 'md'}
+                radius={device === 'desktop' ? 'md' : 'xl'}
                 onChange={(event) => onTitle(event.currentTarget.value)}
               />
               <ActionIcon type="submit" size={36} radius="xl" color="cyan" c="#000" disabled={!canAdd} aria-label="Add task">
@@ -93,7 +94,7 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
             </div>
           </form>
         </div>
-        {device === 'phone' && <span className="sim-homebar" aria-hidden="true" />}
+        {device !== 'desktop' && <span className="sim-homebar" aria-hidden="true" />}
       </div>
     </Panel>
   )
