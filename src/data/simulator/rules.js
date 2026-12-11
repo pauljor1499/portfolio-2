@@ -1,0 +1,102 @@
+// Compatibility rules. `when` receives has(id) and any(slot). Errors stop the simulation; hints do not.
+const needsNode = (id, name) => ({
+  id: `${id}-needs-node`,
+  kind: 'error',
+  when: (has) => has(id) && !has('node'),
+  message: `${name} runs on Node.js, so it cannot work without it. Python and Java cannot run it.`,
+  fix: { label: 'Switch to Node.js', add: ['node'] },
+})
+
+export const rules = [
+  {
+    id: 'no-frontend',
+    kind: 'error',
+    when: (has, any) => !any('framework') && !(has('html') && has('javascript')),
+    message: 'There is nothing for a user to see or click. Pick a UI framework, or HTML with JavaScript.',
+    fix: { label: 'Add React', add: ['react'] },
+  },
+  {
+    id: 'no-backend',
+    kind: 'error',
+    when: (_, any) => !any('language'),
+    message: 'Nothing can receive requests. The backend needs a language: Python, Node.js or Java.',
+    fix: { label: 'Add Python', add: ['python'] },
+  },
+  {
+    id: 'fastapi-needs-python',
+    kind: 'error',
+    when: (has) => has('fastapi') && !has('python'),
+    message: 'FastAPI is a Python framework, so it cannot work without Python. Node.js and Java cannot run it.',
+    fix: { label: 'Switch to Python', add: ['python'] },
+  },
+  needsNode('express', 'Express.js'),
+  needsNode('nestjs', 'NestJS'),
+  {
+    id: 'no-database',
+    kind: 'error',
+    when: (_, any) => !any('database'),
+    message: 'There is no database, so every task would vanish when the page is refreshed.',
+    fix: { label: 'Add PostgreSQL', add: ['postgresql'] },
+  },
+  {
+    id: 'actions-needs-git',
+    kind: 'error',
+    when: (has) => has('githubactions') && !has('git'),
+    message: 'GitHub Actions starts when Git changes are pushed, so it needs Git.',
+    fix: { label: 'Add Git', add: ['git'] },
+  },
+  {
+    id: 'python-without-framework',
+    kind: 'hint',
+    when: (has, any) => has('python') && !any('backendFramework'),
+    message: 'Python alone works, but a framework saves a lot of work.',
+    fix: { label: 'Add FastAPI', add: ['fastapi'] },
+  },
+  {
+    id: 'node-without-framework',
+    kind: 'hint',
+    when: (has, any) => has('node') && !any('backendFramework'),
+    message: 'Node.js alone works, but a framework saves a lot of work.',
+    fix: { label: 'Add Express.js', add: ['express'] },
+  },
+  {
+    id: 'java-framework',
+    kind: 'hint',
+    when: (has) => has('java'),
+    message: 'This inventory has no Java framework, so the demo shows a plain Java server.',
+  },
+  {
+    id: 'two-styling',
+    kind: 'hint',
+    when: (has) => has('scss') && has('tailwind'),
+    message: 'SCSS and Tailwind CSS can live together, but teams usually pick one.',
+  },
+  {
+    id: 'no-postman',
+    kind: 'hint',
+    when: (has) => !has('postman'),
+    message: 'No API tests: server mistakes would be found late.',
+    fix: { label: 'Add Postman', add: ['postman'] },
+  },
+  {
+    id: 'no-playwright',
+    kind: 'hint',
+    when: (has) => !has('playwright'),
+    message: 'No browser tests: someone must click through the app after every change.',
+    fix: { label: 'Add Playwright', add: ['playwright'] },
+  },
+  {
+    id: 'no-docker',
+    kind: 'hint',
+    when: (has) => !has('docker'),
+    message: 'Without Docker the app may behave differently on the server than on your computer.',
+    fix: { label: 'Add Docker', add: ['docker'] },
+  },
+  {
+    id: 'no-ci',
+    kind: 'hint',
+    when: (has) => !has('githubactions'),
+    message: 'Without automation, building and releasing are manual steps.',
+    fix: { label: 'Add Git and GitHub Actions', add: ['git', 'githubactions'] },
+  },
+]

@@ -1,0 +1,333 @@
+/* Simulator view. Looping animation runs only while a step is travelling. */
+.sim {
+  min-height: 90vh;
+  background: radial-gradient(circle at 50% 0, rgba(10, 247, 235, 0.1), transparent 55%), #000;
+}
+
+.sim-panel {
+  border-color: var(--mantine-color-dark-4);
+  min-width: 0;
+}
+
+.sim button:focus-visible,
+.sim [tabindex]:focus-visible,
+.sim summary:focus-visible {
+  outline: 2px solid #0af7eb;
+  outline-offset: 2px;
+}
+
+.sim h1:focus {
+  outline: none;
+}
+
+.sim-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: #f8f9fa;
+}
+
+.sim-logo img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.sim-logo.is-dark {
+  background: #24292f;
+}
+
+.sim-chip,
+.sim-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid var(--mantine-color-dark-4);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #dee2e6;
+  transition: border-color 150ms ease;
+}
+
+.sim-chip:not(.is-static):hover,
+.sim-node:hover {
+  border-color: rgba(10, 247, 235, 0.6);
+}
+
+.sim-chip[aria-pressed='true'] {
+  border-color: #0af7eb;
+  background: rgba(10, 247, 235, 0.14);
+  box-shadow: 0 0 10px rgba(10, 247, 235, 0.25);
+}
+
+.sim-node {
+  background: #000;
+}
+
+/* canvas: a column on narrow screens, a row of three layers on wider ones */
+.sim-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sim-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px dashed var(--mantine-color-dark-4);
+  border-radius: 12px;
+  text-align: center;
+  transition:
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.sim-layer.is-active {
+  border: 1px solid #0af7eb;
+  box-shadow: 0 0 24px rgba(10, 247, 235, 0.45);
+}
+
+.sim-tests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 12px;
+  width: 100%;
+}
+
+.sim-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 47.99em) {
+  .sim-flow > .sim-layer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .sim-flow > .sim-layer > p {
+    flex-basis: 100%;
+  }
+}
+
+.sim-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 11px;
+  color: #adb5bd;
+}
+
+.sim-link.is-missing {
+  opacity: 0.3;
+}
+
+.sim-link.is-active {
+  color: #0af7eb;
+}
+
+.sim-link-label {
+  flex: 1;
+}
+
+.sim-link-label:first-child {
+  text-align: right;
+}
+
+.sim-line {
+  position: relative;
+  width: 2px;
+  height: 30px;
+  background: var(--mantine-color-dark-4);
+}
+
+.sim-link.is-active .sim-line {
+  background: #0af7eb;
+  box-shadow: 0 0 8px #0af7eb;
+}
+
+.sim-wide {
+  display: none;
+}
+
+.sim-track {
+  position: absolute;
+  inset: 0;
+  animation: sim-move-y 1.4s ease-in-out infinite;
+}
+
+.sim-track.is-back {
+  animation-direction: reverse;
+}
+
+.sim-packet {
+  position: absolute;
+  left: -5px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 12px 3px #0af7eb;
+}
+
+@keyframes sim-move-x {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sim-move-y {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 48em) {
+  .sim-flow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .sim-flow > .sim-layer {
+    flex: 1;
+  }
+
+  .sim-link {
+    flex-direction: column;
+    gap: 8px;
+    width: 104px;
+    flex-shrink: 0;
+  }
+
+  .sim-link-label,
+  .sim-link-label:first-child {
+    flex: none;
+    text-align: center;
+  }
+
+  .sim-line {
+    width: 100%;
+    height: 2px;
+  }
+
+  .sim-track {
+    animation-name: sim-move-x;
+  }
+
+  .sim-packet {
+    left: -6px;
+    top: -5px;
+  }
+
+  .sim-wide {
+    display: inline;
+  }
+
+  .sim-narrow {
+    display: none;
+  }
+}
+
+.sim-hints summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #2afaef;
+}
+
+/* event log */
+.sim-log {
+  height: 300px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.sim-log ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sim-log li {
+  padding: 6px 10px;
+  border-left: 2px solid var(--mantine-color-dark-4);
+}
+
+.sim-log li.is-current {
+  border-left-color: #0af7eb;
+  background: rgba(10, 247, 235, 0.07);
+}
+
+.sim-log pre {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: #2afaef;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* lifecycle */
+.sim-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+
+.sim-stages li {
+  border-top: 3px solid var(--mantine-color-dark-4);
+  transition: border-color 250ms ease;
+}
+
+.sim-stages li.is-reached {
+  border-top-color: #0af7eb;
+}
+
+.sim-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 4px;
+  font-size: 13px;
+  color: #adb5bd;
+}
+
+.sim-stage[aria-current='step'] {
+  color: #f8f9fa;
+  font-weight: 600;
+}
+
+.sim-stage-number {
+  font-family: 'JetBrains Mono', monospace;
+  color: #2afaef;
+}
+
+.sim-stage-detail {
+  animation: sim-fade 350ms ease both;
+}
+
+@keyframes sim-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

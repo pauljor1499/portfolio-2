@@ -1,0 +1,58 @@
+export const stages = [
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    what: 'Build the screens people see and touch.',
+    adds: 'Users get a way to type, click and read results.',
+    tools: ['html', 'css', 'javascript', 'react', 'angular', 'vue'],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    what: 'Write the server that applies the rules.',
+    adds: 'Requests are checked and handled in one trusted place.',
+    tools: ['python', 'fastapi', 'node', 'express', 'nestjs', 'java'],
+  },
+  {
+    id: 'database',
+    title: 'Database Design',
+    what: 'Decide what is stored and how it relates.',
+    adds: 'Information survives and can be found again.',
+    tools: ['postgresql', 'mongodb'],
+  },
+  {
+    id: 'integration',
+    title: 'API Integration',
+    what: 'Connect the screens to the server with agreed requests and replies.',
+    adds: 'The separate parts start working as one application.',
+    tools: ['javascript', 'fastapi', 'express', 'nestjs', 'postman'],
+  },
+  {
+    id: 'testing',
+    title: 'Testing and Quality Assurance',
+    what: 'Check the API and the screens, automatically where possible.',
+    adds: 'Problems are caught before users meet them.',
+    tools: ['postman', 'playwright'],
+  },
+  {
+    id: 'containers',
+    title: 'Containerization',
+    what: 'Package the app with everything it needs to run.',
+    adds: 'It behaves the same on a laptop and on a server.',
+    tools: ['docker'],
+  },
+  {
+    id: 'cicd',
+    title: 'CI/CD',
+    what: 'Build and test every change automatically.',
+    adds: 'Releases become frequent, boring and safe.',
+    tools: ['git', 'githubactions'],
+  },
+  {
+    id: 'deployment',
+    title: 'Deployment',
+    what: 'Put the application on a server people can reach.',
+    adds: 'The software is finally useful to someone.',
+    tools: ['docker', 'githubactions'],
+  },
+]

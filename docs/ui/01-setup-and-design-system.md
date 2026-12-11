@@ -2,7 +2,7 @@
 
 ## Stack
 
-React 19.2, Vite 8.2, Mantine 9.5 (`@mantine/core`, `@mantine/hooks`), Tabler icons 3.46, oxlint. No router and no other UI library.
+React 19.2, Vite 8.2, Mantine 9.5 (`@mantine/core`, `@mantine/hooks`), Tabler icons 3.46, oxlint. No router and no other UI library; the one extra view is chosen from the address hash. `@playwright/test` is a development tool for the browser tests, which are not part of this kit.
 
 ## Colors in use
 
@@ -53,7 +53,9 @@ Space Grotesk (300 to 700) for text and headings; JetBrains Mono (400, 500, 600)
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@mantine/core": "^9.5.0",
@@ -63,6 +65,7 @@ Space Grotesk (300 to 700) for text and headings; JetBrains Mono (400, 500, 600)
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",

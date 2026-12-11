@@ -2,7 +2,7 @@
 
 ## Page order
 
-Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume file (these five wrapped in the side background), then footer.
+Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume file (these five wrapped in the side background), then footer. At `#how-it-works` everything between the navbar and the footer is replaced by the simulator (document 9), downloaded only then.
 
 ## Elements
 
@@ -31,7 +31,8 @@ Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume
 ### `src/App.jsx`
 
 ````jsx
-import { Box } from '@mantine/core'
+import { lazy, Suspense } from 'react'
+import { Box, Center, Loader } from '@mantine/core'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -43,22 +44,44 @@ import Footer from './components/Footer'
 import SideBackground from './components/SideBackground'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollTop from './components/ScrollTop'
+import ViewBoundary from './components/ViewBoundary'
 import useScrollReveal from './useScrollReveal'
+import useHashView from './useHashView'
+
+// Downloaded only when the visitor opens it.
+const SimulatorView = lazy(() => import('./components/simulator/SimulatorView'))
 
 export default function App() {
   useScrollReveal()
+  const view = useHashView()
   return (
     <Box style={{ background: '#000', minHeight: '100vh' }}>
       <ScrollProgress />
       <Navbar />
-      <Hero />
-      <SideBackground>
-        <About />
-        <Resume />
-        <Portfolio />
-        <Contact />
-        <ResumeFile />
-      </SideBackground>
+      {view === 'simulator' ? (
+        <ViewBoundary>
+          <Suspense
+            fallback={
+              <Center h="80vh">
+                <Loader color="cyan" />
+              </Center>
+            }
+          >
+            <SimulatorView />
+          </Suspense>
+        </ViewBoundary>
+      ) : (
+        <>
+          <Hero />
+          <SideBackground>
+            <About />
+            <Resume />
+            <Portfolio />
+            <Contact />
+            <ResumeFile />
+          </SideBackground>
+        </>
+      )}
       <Footer />
       <ScrollTop />
     </Box>
@@ -273,5 +296,66 @@ export default function useScrollReveal() {
       mo.disconnect()
     }
   }, [])
+}
+````
+
+### `src/useHashView.js`
+
+````js
+import { useEffect, useRef, useState } from 'react'
+
+const SIMULATOR_HASH = '#how-it-works'
+
+const read = () => (window.location.hash === SIMULATOR_HASH ? 'simulator' : 'home')
+
+// Chooses between the portfolio and the simulator from the address, without a router.
+export default function useHashView() {
+  const [view, setView] = useState(read)
+  const previous = useRef(view)
+
+  useEffect(() => {
+    const onChange = () => setView(read())
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (previous.current === view) return
+    previous.current = view
+    // The target section did not exist when the browser first tried to scroll to it.
+    const target = view === 'home' && document.getElementById(window.location.hash.slice(1))
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [view])
+
+  return view
+}
+````
+
+### `src/components/ViewBoundary.jsx`
+
+````jsx
+import { Component } from 'react'
+import { Button, Stack, Text } from '@mantine/core'
+
+// Shown if the simulator's code fails to download.
+export default class ViewBoundary extends Component {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <Stack align="center" py={120} role="alert">
+        <Text c="gray.3">This part of the page could not be loaded.</Text>
+        <Button variant="outline" color="cyan.4" onClick={() => window.location.reload()}>
+          Try again
+        </Button>
+      </Stack>
+    )
+  }
 }
 ````

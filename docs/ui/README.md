@@ -12,6 +12,7 @@ These documents describe every part of the page and include the source for it. G
 | 6 | [06-projects.md](06-projects.md) | Filters and project cards |
 | 7 | [07-contact-and-resume.md](07-contact-and-resume.md) | Contact cards and resume download |
 | 8 | [08-content-and-assets.md](08-content-and-assets.md) | All text, links, images and the logo |
+| 9 | [09-simulator.md](09-simulator.md) | The "How It Works" simulator view |
 
 [../ui-design-prompt.md](../ui-design-prompt.md) is the short version: use it for a similar look, and this kit for the same page.
 

@@ -42,6 +42,7 @@ All text and links come from `src/data/portfolioData.js`. This includes personal
 - `public/img/tech_stacks/css.png`
 - `public/img/tech_stacks/docker.png`
 - `public/img/tech_stacks/express.svg`
+- `public/img/tech_stacks/fastapi.svg`
 - `public/img/tech_stacks/figma.png`
 - `public/img/tech_stacks/flutter.png`
 - `public/img/tech_stacks/git.png`
@@ -56,6 +57,7 @@ All text and links come from `src/data/portfolioData.js`. This includes personal
 - `public/img/tech_stacks/mySQL.png`
 - `public/img/tech_stacks/nestjs.png`
 - `public/img/tech_stacks/nodejs.png`
+- `public/img/tech_stacks/playwright.svg`
 - `public/img/tech_stacks/postgresql.png`
 - `public/img/tech_stacks/postman.png`
 - `public/img/tech_stacks/python.png`
@@ -294,6 +296,7 @@ export const navLinks = [
   { href: '#resume', label: 'Experience' },
   { href: '#portfolio', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
+  { href: '#how-it-works', label: 'How It Works' },
 ]
 ````
 
