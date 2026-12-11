@@ -1,4 +1,4 @@
-import { Box, Container, SimpleGrid, Card, Text, Group, Avatar, Stack, Title, Divider } from '@mantine/core'
+import { Box, Container, SimpleGrid, Card, Text, Group, Stack, Title, Divider } from '@mantine/core'
 import { IconPhone, IconMapPin, IconBriefcase, IconSchool, IconMail } from '@tabler/icons-react'
 import SectionTitle from './SectionTitle'
 import { profile, techStacks } from '../data/portfolioData'
@@ -19,13 +19,9 @@ export default function About() {
 
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing={40}>
           <Stack align="center" gap="md" className="reveal reveal-left">
-            <Avatar
-              src={profile.photo}
-              alt={profile.name}
-              size={180}
-              radius={999}
-              style={{ border: '3px solid #000', outline: '2px solid rgba(10,247,235,0.5)', boxShadow: '0 0 30px rgba(10,247,235,0.25)' }}
-            />
+            <div className="photo-frame">
+              <img src={profile.photo} alt={profile.name} />
+            </div>
             <Title order={3} c="gray.0">
               {profile.role}
             </Title>
