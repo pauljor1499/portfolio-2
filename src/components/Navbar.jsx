@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Group, Container, Burger, Drawer, Stack, Text, Anchor, Box } from '@mantine/core'
+import { Group, Container, Burger, Drawer, Stack, Anchor, Box } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import { navLinks, profile } from '../data/portfolioData'
 
@@ -52,10 +52,10 @@ export default function Navbar() {
       <Container size="lg" py="sm">
         <Group justify="space-between">
           <Anchor href="#home" underline="never" fw={800} fz="lg" c="gray.0" className="mono">
-            <Text component="span" c="cyan.4" inherit>
-              &gt;_
-            </Text>{' '}
-            {profile.name}
+            <Group gap="xs" wrap="nowrap">
+              <img src="/logo.svg" alt="" width={32} height={32} />
+              {profile.name}
+            </Group>
           </Anchor>
 
           <Box visibleFrom="sm">
