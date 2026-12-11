@@ -500,6 +500,7 @@ section {
 .photo-frame img {
   display: block;
   width: 100%;
+  height: auto; /* or the img's height attribute stretches it */
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 24px;
