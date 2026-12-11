@@ -71,6 +71,16 @@ test('adding a task updates the list and log', async ({ page }) => {
   await expect(status(page)).toHaveText('Step 8 of 8: Update screen', { timeout: 20000 })
   await expect(saved(page)).toHaveText(['Buy milk'])
   await expect(logEntries(page)).toHaveCount(8)
+  await expect(page.getByTestId('step-area')).toHaveText([
+    'Client / Frontend',
+    'Client / Frontend → API / Backend',
+    'API / Backend',
+    'API / Backend → Database',
+    'Database',
+    'Database → API / Backend',
+    'API / Backend → Client / Frontend',
+    'Client / Frontend',
+  ])
   await expect(page.getByRole('log')).toContainText('INSERT INTO tasks')
   await expect(page.locator('[data-earned]')).toContainText(['First request'])
 })
