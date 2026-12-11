@@ -299,3 +299,15 @@ section {
     #000
   );
 }
+
+/* tech stack cards are buttons */
+.tech-card {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tech-card:focus-visible {
+  outline: 2px solid #0af7eb;
+  outline-offset: 2px;
+}

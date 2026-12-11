@@ -75,6 +75,7 @@ Centred: a small uppercase, widely spaced cyan mono eyebrow like `// ABOUT`, the
 - **Details:** a two-column grid of six small cards (Phone, City, Open for, Degree, Email, GitHub), each with a cyan icon, an uppercase gray label and the value. GitHub is a link that opens in a new tab
 - A divider, then a justified summary paragraph
 - **Tech Stacks** sub-section: its own section title (eyebrow `Skills`), then a grid of small cards with a 32px logo and name. Columns: 2, 3, 4, then 6 as the screen widens
+- Each tech card is clickable and opens a dialog titled "How I used {tech}", listing the matching job bullets and projects
 
 ### 5. Experience: "My Journey"
 - Two columns from 1200px, one below

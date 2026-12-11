@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Box, Container, SimpleGrid, Card, Text, Group, Stack, Title, Divider, Anchor } from '@mantine/core'
 import { IconPhone, IconMapPin, IconBriefcase, IconSchool, IconMail, IconBrandGithub } from '@tabler/icons-react'
 import SectionTitle from './SectionTitle'
+import TechDialog from './TechDialog'
 import { profile, techStacks } from '../data/portfolioData'
 
 const infoItems = [
@@ -13,6 +15,8 @@ const infoItems = [
 ]
 
 export default function About() {
+  const [selected, setSelected] = useState(null)
+
   return (
     <Box id="about" py={100} style={{ background: '#000' }}>
       <Container size="lg">
@@ -70,11 +74,15 @@ export default function About() {
             {techStacks.map((tech, i) => (
               <Card
                 key={tech.name}
+                component="button"
+                type="button"
+                onClick={() => setSelected(tech)}
+                aria-haspopup="dialog"
                 padding="md"
                 radius="md"
                 withBorder
                 bg="dark.8"
-                className="hover-card reveal"
+                className="hover-card reveal tech-card"
                 style={{ borderColor: 'var(--mantine-color-dark-4)', '--d': `${(i % 6) * 60}ms` }}
               >
                 <Stack align="center" gap={8}>
@@ -86,6 +94,7 @@ export default function About() {
               </Card>
             ))}
           </SimpleGrid>
+          <TechDialog tech={selected} onClose={() => setSelected(null)} />
         </Box>
       </Container>
     </Box>
