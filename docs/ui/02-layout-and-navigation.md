@@ -2,7 +2,7 @@
 
 ## Page order
 
-Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume file (these five wrapped in the side background), then footer. At `#how-it-works` everything between the navbar and the footer is replaced by the simulator (document 9), downloaded only then.
+Progress bar, navbar, hero, then About, Services, Experience, Projects, Contact and Resume file (these six wrapped in the side background), then footer. At `#how-it-works` everything between the navbar and the footer is replaced by the simulator (document 9), downloaded only then.
 
 ## Elements
 
@@ -12,7 +12,7 @@ Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume
 | Navbar | Sticky, 12px vertical padding | Transparent at top; after 12px scroll gets 85% black, 10px blur, cyan bottom border and glow (200ms) |
 | Brand | 32px logo, 10px gap, name in 18px weight 800 mono | Goes to `#home` |
 | Nav links | 14px mono, weight 500, gray.3, 0.5px letter spacing, 32px apart | Hover: cyan text, glowing underline grows from left |
-| Burger | Cyan, below 768px only | Opens the drawer |
+| Burger | Cyan, below 992px only | Opens the drawer |
 | Drawer | Right side, size `xs`, black, name as title, links stacked 16px apart | Closes when a link is chosen |
 | Footer | Black, 20px vertical padding, faint cyan top line, centred 12px gray.6 mono | Year updates itself |
 | Back to top | Round 48px solid cyan button with glow, 24px from the bottom right | Slides in after 400px of scroll; scrolls smoothly to the top |
@@ -21,7 +21,7 @@ Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume
 ## Checklist
 
 - [ ] Navbar changes style once the page is scrolled
-- [ ] Below 768px the links are replaced by the burger
+- [ ] Below 992px the links are replaced by the burger
 - [ ] Progress bar reaches full width at the bottom
 - [ ] Back-to-top button appears after scrolling and returns to the top
 - [ ] Items fade in again after scrolling away and back
@@ -36,6 +36,7 @@ import { Box, Center, Loader } from '@mantine/core'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
+import Services from './components/Services'
 import Resume from './components/Resume'
 import ResumeFile from './components/ResumeFile'
 import Portfolio from './components/Portfolio'
@@ -75,6 +76,7 @@ export default function App() {
           <Hero />
           <SideBackground>
             <About />
+            <Services />
             <Resume />
             <Portfolio />
             <Contact />
@@ -152,11 +154,11 @@ export default function Navbar() {
             </Group>
           </Anchor>
 
-          <Box visibleFrom="sm">
+          <Box visibleFrom="md">
             <NavLinks />
           </Box>
 
-          <Burger opened={opened} onClick={toggle} hiddenFrom="sm" color="var(--mantine-color-cyan-4)" />
+          <Burger opened={opened} onClick={toggle} hiddenFrom="md" color="var(--mantine-color-cyan-4)" />
         </Group>
       </Container>
 

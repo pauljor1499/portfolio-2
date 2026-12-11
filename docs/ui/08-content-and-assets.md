@@ -290,9 +290,49 @@ export const contact = [
   { icon: 'github', title: 'GitHub', value: 'github.com/pauljor', href: 'https://github.com/pauljor' },
 ]
 
+export const services = [
+  {
+    icon: 'stack',
+    title: 'Full-Stack Web Applications',
+    description: 'Complete web apps, from the screen people use to the database behind it, built from your requirements.',
+    tools: ['React', 'FastAPI', 'PostgreSQL'],
+  },
+  {
+    icon: 'code',
+    title: 'Frontend Development',
+    description: 'Responsive interfaces with reusable components that look and work right on desktop, tablet and phone.',
+    tools: ['React', 'Angular', 'Vue.js', 'Tailwind CSS'],
+  },
+  {
+    icon: 'server',
+    title: 'Backend and API Development',
+    description: 'REST APIs and business logic that connect your screens, your data and third-party services.',
+    tools: ['Python', 'FastAPI', 'Node.js', 'NestJS'],
+  },
+  {
+    icon: 'design',
+    title: 'UI/UX Design and Prototyping',
+    description: 'Workflows and clickable prototypes, so you can try an idea before it is built.',
+    tools: ['Figma', 'Adobe XD', 'Photoshop'],
+  },
+  {
+    icon: 'test',
+    title: 'Testing and QA Automation',
+    description: 'Automated screen and API tests that catch defects before your users do.',
+    tools: ['Playwright', 'Cypress', 'Selenium', 'Postman'],
+  },
+  {
+    icon: 'rocket',
+    title: 'Deployment and DevOps',
+    description: 'Containerised applications, automated build and release pipelines, and server upkeep.',
+    tools: ['Docker', 'GitHub Actions', 'DigitalOcean', 'IONOS VPS'],
+  },
+]
+
 export const navLinks = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
   { href: '#resume', label: 'Experience' },
   { href: '#portfolio', label: 'Projects' },
   { href: '#contact', label: 'Contact' },

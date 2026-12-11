@@ -7,7 +7,7 @@ These documents describe every part of the page and include the source for it. G
 | 1 | [01-setup-and-design-system.md](01-setup-and-design-system.md) | Project files, theme, exact colors and sizes, global CSS |
 | 2 | [02-layout-and-navigation.md](02-layout-and-navigation.md) | Page order, navbar, mobile drawer, progress bar, footer, scroll reveal |
 | 3 | [03-hero-and-backgrounds.md](03-hero-and-backgrounds.md) | Hero, typing effect, animated network, side background |
-| 4 | [04-about.md](04-about.md) | Section titles, photo, info cards, summary, tech stack grid |
+| 4 | [04-about.md](04-about.md) | Section titles, photo, info cards, summary, tech stack grid, services |
 | 5 | [05-experience.md](05-experience.md) | Education, certificates and work timelines |
 | 6 | [06-projects.md](06-projects.md) | Filters and project cards |
 | 7 | [07-contact-and-resume.md](07-contact-and-resume.md) | Contact cards and resume download |

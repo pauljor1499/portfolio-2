@@ -58,11 +58,11 @@ export default function Navbar() {
             </Group>
           </Anchor>
 
-          <Box visibleFrom="sm">
+          <Box visibleFrom="md">
             <NavLinks />
           </Box>
 
-          <Burger opened={opened} onClick={toggle} hiddenFrom="sm" color="var(--mantine-color-cyan-4)" />
+          <Burger opened={opened} onClick={toggle} hiddenFrom="md" color="var(--mantine-color-cyan-4)" />
         </Group>
       </Container>
 
