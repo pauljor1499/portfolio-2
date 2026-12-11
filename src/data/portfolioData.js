@@ -9,7 +9,7 @@ export const profile = {
   openFor: 'Remote / On-site / Hybrid',
   degree: 'Bachelor of Science in Information Technology',
   email: 'jorpaulvincent@gmail.com',
-  skype: 'live:jorpaulvincent',
+  github: 'https://github.com/pauljor',
   summary:
     'Full-Stack Software Developer with 4+ years of professional experience building, testing, and maintaining production web and mobile applications for international clients. Experienced in Python, JavaScript/TypeScript, React, FastAPI, Node.js, REST API integrations, SQL/NoSQL databases, automated testing, and application deployment. Proficient in AI-assisted software development using Claude Code, Cursor, and GitHub Copilot, combining strong software engineering fundamentals with modern AI-powered, spec-driven development practices.',
   resumeFile: '/files/Paul_Jor_Resume.pdf',
@@ -188,7 +188,7 @@ export const contact = [
   { icon: 'map', title: 'My Address', value: 'Davao City, Philippines' },
   { icon: 'mail', title: 'Email Me', value: 'jorpaulvincent@gmail.com' },
   { icon: 'phone', title: 'Call Me', value: '+63 919 786 5867' },
-  { icon: 'skype', title: 'Skype', value: 'live:jorpaulvincent' },
+  { icon: 'github', title: 'GitHub', value: 'github.com/pauljor', href: 'https://github.com/pauljor' },
 ]
 
 export const navLinks = [

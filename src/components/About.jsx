@@ -1,5 +1,5 @@
-import { Box, Container, SimpleGrid, Card, Text, Group, Stack, Title, Divider } from '@mantine/core'
-import { IconPhone, IconMapPin, IconBriefcase, IconSchool, IconMail } from '@tabler/icons-react'
+import { Box, Container, SimpleGrid, Card, Text, Group, Stack, Title, Divider, Anchor } from '@mantine/core'
+import { IconPhone, IconMapPin, IconBriefcase, IconSchool, IconMail, IconBrandGithub } from '@tabler/icons-react'
 import SectionTitle from './SectionTitle'
 import { profile, techStacks } from '../data/portfolioData'
 
@@ -9,6 +9,7 @@ const infoItems = [
   { icon: IconBriefcase, label: 'Open for', value: profile.openFor },
   { icon: IconSchool, label: 'Degree', value: profile.degree },
   { icon: IconMail, label: 'Email', value: profile.email },
+  { icon: IconBrandGithub, label: 'GitHub', value: profile.github.replace('https://', ''), href: profile.github },
 ]
 
 export default function About() {
@@ -32,7 +33,7 @@ export default function About() {
 
           <Box style={{ gridColumn: 'span 2' }} className="about-content reveal reveal-right">
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-              {infoItems.map(({ icon: Icon, label, value }, i) => (
+              {infoItems.map(({ icon: Icon, label, value, href }, i) => (
                 <Card key={label} padding="sm" radius="md" withBorder bg="dark.8" className="hover-card reveal" style={{ borderColor: 'var(--mantine-color-dark-4)', '--d': `${i * 80}ms` }}>
                   <Group gap="sm" wrap="nowrap">
                     <Icon size={20} color="var(--mantine-color-cyan-4)" style={{ flexShrink: 0 }} />
@@ -41,7 +42,13 @@ export default function About() {
                         {label}
                       </Text>
                       <Text fz="sm" c="gray.2">
-                        {value}
+                        {href ? (
+                          <Anchor href={href} target="_blank" rel="noopener noreferrer" inherit c="cyan.4">
+                            {value}
+                          </Anchor>
+                        ) : (
+                          value
+                        )}
                       </Text>
                     </div>
                   </Group>

@@ -1,5 +1,5 @@
-import { Box, Container, SimpleGrid, Card, Text, ThemeIcon, Stack } from '@mantine/core'
-import { IconMapPin, IconMail, IconPhone, IconBrandSkype } from '@tabler/icons-react'
+import { Box, Container, SimpleGrid, Card, Text, ThemeIcon, Stack, Anchor } from '@mantine/core'
+import { IconMapPin, IconMail, IconPhone, IconBrandGithub } from '@tabler/icons-react'
 import SectionTitle from './SectionTitle'
 import { contact } from '../data/portfolioData'
 
@@ -7,7 +7,7 @@ const iconMap = {
   map: IconMapPin,
   mail: IconMail,
   phone: IconPhone,
-  skype: IconBrandSkype,
+  github: IconBrandGithub,
 }
 
 export default function Contact() {
@@ -29,7 +29,13 @@ export default function Contact() {
                     {item.title}
                   </Text>
                   <Text c="gray.4" fz="sm">
-                    {item.value}
+                    {item.href ? (
+                      <Anchor href={item.href} target="_blank" rel="noopener noreferrer" inherit c="cyan.4">
+                        {item.value}
+                      </Anchor>
+                    ) : (
+                      item.value
+                    )}
                   </Text>
                 </Stack>
               </Card>
