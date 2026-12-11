@@ -14,6 +14,7 @@ Opened from the **How It Works** nav link. A frontend-only simulation: nothing i
 | Playback | Run / Resume, Pause, Step, Reset and a "Step n of 8" line; one step every 1.6s, stopped while the tab is hidden |
 | Motion | The active layer glows; a packet travels the active link. Nothing loops while idle |
 | Demo app and log | A Desktop / Tablet / Phone switch shows the app in a browser window, a tablet or a handset (phone first on narrow screens). Add a task (60 characters at most); an empty title is rejected. The log explains each step with an illustrative request or query, under a small gray line naming the layer (or the two layers) it happens in |
+| Loading | While a task is on its way the demo app shows a sliding progress line, a dashed row with a spinner and a status (Sending, Checking, Saving, Waiting for reply) and a spinner on the add button; all of it freezes when paused |
 | Game | Three recipes, a full-stack challenge, random challenges, seven badges and a progress bar, kept until the view is left |
 | Lifecycle | Eight numbered stages with Previous and Next |
 
@@ -160,8 +161,8 @@ export default function Connector({ forward, back, connected, direction, stepKey
 ### `src/components/simulator/DemoApp.jsx`
 
 ````jsx
-import { useState } from 'react'
-import { ActionIcon, SegmentedControl, Text, TextInput } from '@mantine/core'
+import { useEffect, useRef, useState } from 'react'
+import { ActionIcon, Loader, SegmentedControl, Text, TextInput } from '@mantine/core'
 import { IconCircleCheck, IconPlus } from '@tabler/icons-react'
 import { MAX_TITLE } from '../../simulator/engine'
 import Panel from './Panel'
@@ -192,9 +193,27 @@ function Chrome({ device }) {
   )
 }
 
-export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected }) {
+// What the app tells its user while each step of a run is happening.
+const waiting = {
+  enter: 'Sending…',
+  post: 'Sending…',
+  validate: 'Checking…',
+  query: 'Saving…',
+  store: 'Saving…',
+  result: 'Waiting for reply…',
+  response: 'Waiting for reply…',
+}
+
+export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected, loading }) {
   // Starts as the kind of device the visitor is likely holding.
   const [device, setDevice] = useState(() => (window.matchMedia('(max-width: 48em)').matches ? 'phone' : 'desktop'))
+  const list = useRef(null)
+  const busy = Boolean(loading)
+
+  // Keeps the newest row visible by scrolling the app's list only, never the page.
+  useEffect(() => {
+    list.current.scrollTop = list.current.scrollHeight
+  }, [busy, tasks.length])
 
   return (
     <Panel title="Task Manager (demo app)">
@@ -202,7 +221,7 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
 
       <div className={`sim-device is-${device}`} data-testid="device">
         <Chrome device={device} />
-        <div className="sim-screen">
+        <div className={`sim-screen${loading?.paused ? ' is-paused' : ''}`} aria-busy={Boolean(loading)}>
           <div className="sim-app-header">
             <Text fw={700} c="gray.0">
               My Tasks
@@ -212,8 +231,10 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
             </Text>
           </div>
 
-          <div className="sim-app-list">
-            {tasks.length ? (
+          {loading && <div className="sim-loading-bar" aria-hidden="true" />}
+
+          <div className="sim-app-list" ref={list}>
+            {tasks.length > 0 && (
               <ul aria-label="Saved tasks">
                 {tasks.map((task) => (
                   <li key={task.id}>
@@ -222,7 +243,19 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
                   </li>
                 ))}
               </ul>
-            ) : (
+            )}
+            {loading && (
+              <div className="sim-pending" data-testid="pending">
+                <Loader size={16} color="cyan" />
+                <div>
+                  {loading.title ? <span>{loading.title}</span> : <span className="sim-skeleton" />}
+                  <Text fz="xs" c="cyan.4" className="mono">
+                    {waiting[loading.step]}
+                  </Text>
+                </div>
+              </div>
+            )}
+            {!tasks.length && !loading && (
               <Text fz="sm" c="gray.6" ta="center" py="md">
                 No tasks yet
               </Text>
@@ -250,7 +283,7 @@ export default function DemoApp({ title, onTitle, onAdd, canAdd, tasks, rejected
                 radius={device === 'desktop' ? 'md' : 'xl'}
                 onChange={(event) => onTitle(event.currentTarget.value)}
               />
-              <ActionIcon type="submit" size={36} radius="xl" color="cyan" c="#000" disabled={!canAdd} aria-label="Add task">
+              <ActionIcon type="submit" size={36} radius="xl" color="cyan" c="#000" disabled={!canAdd} loading={Boolean(loading)} aria-label="Add task">
                 <IconPlus size={18} />
               </ActionIcon>
             </div>
@@ -707,6 +740,11 @@ export default function SimulatorView() {
                 canAdd={!blocked && !active}
                 tasks={run.tasks}
                 rejected={run.status === 'done' && !stored(run)}
+                loading={
+                  active
+                    ? { step: run.steps[run.index].id, title: run.pending?.title, paused: run.status === 'paused' || visibility !== 'visible' }
+                    : null
+                }
               />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6 }}>
@@ -1321,7 +1359,69 @@ export default function ValidationPanel({ errors, hints, onFix }) {
   color: #2afaef;
 }
 
+/* loading, shown only while a task is on its way */
+.sim-loading-bar {
+  height: 2px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: rgba(10, 247, 235, 0.15);
+}
+
+.sim-loading-bar::after {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #0af7eb;
+  animation: sim-slide 1.1s ease-in-out infinite;
+}
+
+.sim-pending {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(10, 247, 235, 0.4);
+  border-radius: 10px;
+  font-size: 16px;
+  color: #868e96;
+  overflow-wrap: anywhere;
+}
+
+.sim-skeleton {
+  display: block;
+  width: 140px;
+  height: 10px;
+  margin: 4px 0 6px;
+  border-radius: 999px;
+  background: var(--mantine-color-dark-5);
+  animation: sim-pulse 1s ease-in-out infinite alternate;
+}
+
+/* a paused simulation holds still */
+.sim-screen.is-paused *,
+.sim-screen.is-paused *::before,
+.sim-screen.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes sim-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes sim-pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
 .sim-app-form {
+  order: 0;
   padding: 10px;
 }
 

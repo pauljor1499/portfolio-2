@@ -153,6 +153,11 @@ export default function SimulatorView() {
                 canAdd={!blocked && !active}
                 tasks={run.tasks}
                 rejected={run.status === 'done' && !stored(run)}
+                loading={
+                  active
+                    ? { step: run.steps[run.index].id, title: run.pending?.title, paused: run.status === 'paused' || visibility !== 'visible' }
+                    : null
+                }
               />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6 }}>

@@ -98,6 +98,27 @@ test('demo app can be shown as a desktop, a tablet or a phone', async ({ page })
   await expect(saved(page)).toHaveText(['Buy milk'])
 })
 
+test('demo app shows loading only while a task is on its way', async ({ page }) => {
+  await openSimulator(page)
+  const pending = page.getByTestId('pending')
+  const step = button(page, 'Step')
+  await expect(pending).toHaveCount(0)
+  await step.click()
+  await expect(pending).toContainText('Buy milk')
+  await expect(pending).toContainText('Sending…')
+  await step.click()
+  await step.click()
+  await expect(pending).toContainText('Checking…')
+  // Paused, so nothing may be moving inside the app.
+  const moving = () =>
+    page.getByTestId('device').evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length)
+  await expect.poll(moving).toBe(0)
+  await button(page, 'Resume').click()
+  await expect.poll(moving).toBeGreaterThan(0)
+  await expect(pending).toHaveCount(0, { timeout: 15000 })
+  await expect(saved(page)).toHaveText(['Buy milk'])
+})
+
 test('pause, resume, step and reset', async ({ page }) => {
   await openSimulator(page)
   await button(page, 'Run').click()
