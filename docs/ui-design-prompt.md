@@ -87,6 +87,7 @@ Centred: a small uppercase, widely spaced cyan mono eyebrow like `// ABOUT`, the
 - Centred filter chips: All, Web Dev, UI/UX, Mobile Dev, Wordpress, DevOps, QA Automation. The selected chip is solid cyan
 - Card grid: 1, 2, then 3 columns
 - Each card: 220px cover image across the top, project title, tech tag in cyan mono
+- Clicking a card opens a dialog explaining in plain language what the project is, how it was built and which tools were used
 - Images are slightly desaturated; on hover they zoom to 108% and regain full color
 
 ### 7. Contact: "Reach me at"
@@ -95,6 +96,9 @@ Centred: a small uppercase, widely spaced cyan mono eyebrow like `// ABOUT`, the
 
 ### 8. Resume file: "My Resume"
 One centred **Download Resume** button, styled like the hero's solid button.
+
+### Back-to-top button
+A round solid cyan button in the bottom-right corner that slides in after 400px of scroll and scrolls smoothly to the top.
 
 ### 9. Footer
 Black with a thin faint cyan top line. Centred small gray mono: `© {current year} {name}`.

@@ -9,6 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import SideBackground from './components/SideBackground'
 import ScrollProgress from './components/ScrollProgress'
+import ScrollTop from './components/ScrollTop'
 import useScrollReveal from './useScrollReveal'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
         <ResumeFile />
       </SideBackground>
       <Footer />
+      <ScrollTop />
     </Box>
   )
 }

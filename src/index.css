@@ -300,14 +300,20 @@ section {
   );
 }
 
-/* tech stack cards are buttons */
-.tech-card {
+/* tech stack and project cards are buttons */
+.tech-card,
+.project-card {
   width: 100%;
   font: inherit;
   cursor: pointer;
 }
 
-.tech-card:focus-visible {
+.project-card {
+  text-align: left;
+}
+
+.tech-card:focus-visible,
+.project-card:focus-visible {
   outline: 2px solid #0af7eb;
   outline-offset: 2px;
 }

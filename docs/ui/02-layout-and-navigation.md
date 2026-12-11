@@ -15,6 +15,7 @@ Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume
 | Burger | Cyan, below 768px only | Opens the drawer |
 | Drawer | Right side, size `xs`, black, name as title, links stacked 16px apart | Closes when a link is chosen |
 | Footer | Black, 20px vertical padding, faint cyan top line, centred 12px gray.6 mono | Year updates itself |
+| Back to top | Round 48px solid cyan button with glow, 24px from the bottom right | Slides in after 400px of scroll; scrolls smoothly to the top |
 | Scroll reveal | Anything with `.reveal` | Fades and slides in when 12% visible; replays on every re-entry |
 
 ## Checklist
@@ -22,6 +23,7 @@ Progress bar, navbar, hero, then About, Experience, Projects, Contact and Resume
 - [ ] Navbar changes style once the page is scrolled
 - [ ] Below 768px the links are replaced by the burger
 - [ ] Progress bar reaches full width at the bottom
+- [ ] Back-to-top button appears after scrolling and returns to the top
 - [ ] Items fade in again after scrolling away and back
 
 ## Source (use exactly as written)
@@ -40,6 +42,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import SideBackground from './components/SideBackground'
 import ScrollProgress from './components/ScrollProgress'
+import ScrollTop from './components/ScrollTop'
 import useScrollReveal from './useScrollReveal'
 
 export default function App() {
@@ -57,6 +60,7 @@ export default function App() {
         <ResumeFile />
       </SideBackground>
       <Footer />
+      <ScrollTop />
     </Box>
   )
 }
@@ -180,6 +184,37 @@ export default function ScrollProgress() {
         pointerEvents: 'none',
       }}
     />
+  )
+}
+````
+
+### `src/components/ScrollTop.jsx`
+
+````jsx
+import { Affix, ActionIcon, Transition } from '@mantine/core'
+import { useWindowScroll } from '@mantine/hooks'
+import { IconArrowUp } from '@tabler/icons-react'
+
+export default function ScrollTop() {
+  const [{ y }, scrollTo] = useWindowScroll()
+
+  return (
+    <Affix position={{ bottom: 24, right: 24 }} zIndex={150}>
+      <Transition transition="slide-up" mounted={y > 400}>
+        {(styles) => (
+          <ActionIcon
+            size={48}
+            radius="xl"
+            color="cyan"
+            aria-label="Scroll to top"
+            onClick={() => scrollTo({ y: 0 })}
+            style={{ ...styles, color: '#000', boxShadow: '0 0 24px rgba(10, 247, 235, 0.45)' }}
+          >
+            <IconArrowUp size={24} />
+          </ActionIcon>
+        )}
+      </Transition>
+    </Affix>
   )
 }
 ````

@@ -169,7 +169,8 @@ export default function About() {
 ### `src/components/TechDialog.jsx`
 
 ````jsx
-import { Modal, Group, Stack, Text, List } from '@mantine/core'
+import { Group, Stack, Text, List } from '@mantine/core'
+import { NeonModal, Heading } from './dialog'
 import { experience, projects } from '../data/portfolioData'
 
 // Finds the job bullets and projects that mention a technology.
@@ -183,30 +184,13 @@ function findUsage({ match }) {
   }
 }
 
-function Heading({ children }) {
-  return (
-    <Text fz="sm" fw={600} c="cyan.4" tt="uppercase" className="mono" style={{ letterSpacing: 2 }}>
-      {'// '}
-      {children}
-    </Text>
-  )
-}
-
 export default function TechDialog({ tech, onClose }) {
   const { jobs, work } = tech ? findUsage(tech) : { jobs: [], work: [] }
 
   return (
-    <Modal
+    <NeonModal
       opened={Boolean(tech)}
       onClose={onClose}
-      centered
-      size="lg"
-      radius="md"
-      overlayProps={{ backgroundOpacity: 0.7, blur: 6 }}
-      styles={{
-        content: { background: '#0d0d0f', border: '1px solid rgba(10, 247, 235, 0.4)', boxShadow: '0 0 40px rgba(10, 247, 235, 0.18)' },
-        header: { background: '#0d0d0f' },
-      }}
       title={
         tech && (
           <Group gap="sm">
@@ -268,7 +252,39 @@ export default function TechDialog({ tech, onClose }) {
           </Text>
         )}
       </Stack>
-    </Modal>
+    </NeonModal>
+  )
+}
+````
+
+### `src/components/dialog.jsx`
+
+````jsx
+import { Modal, Text } from '@mantine/core'
+
+// The dark, cyan-edged dialog shared by the tech and project popups.
+export function NeonModal(props) {
+  return (
+    <Modal
+      centered
+      size="lg"
+      radius="md"
+      overlayProps={{ backgroundOpacity: 0.7, blur: 6 }}
+      styles={{
+        content: { background: '#0d0d0f', border: '1px solid rgba(10, 247, 235, 0.4)', boxShadow: '0 0 40px rgba(10, 247, 235, 0.18)' },
+        header: { background: '#0d0d0f' },
+      }}
+      {...props}
+    />
+  )
+}
+
+export function Heading({ children }) {
+  return (
+    <Text fz="sm" fw={600} c="cyan.4" tt="uppercase" className="mono" style={{ letterSpacing: 2 }}>
+      {'// '}
+      {children}
+    </Text>
   )
 }
 ````
