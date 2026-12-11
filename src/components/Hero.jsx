@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Box, Container, Title, Text, Group, Button } from "@mantine/core";
 import { IconDownload, IconArrowDown } from "@tabler/icons-react";
 import { profile } from "../data/portfolioData";
+import HeroBackground from "./HeroBackground";
 
 const GREETING = "Hi, I'm "
 
@@ -54,6 +55,7 @@ export default function Hero() {
                 overflow: "hidden",
             }}
         >
+            <HeroBackground />
             <Container size="lg" py={80} style={{ position: "relative", zIndex: 1 }}>
                 <Group justify="center" align="center">
                     <Box style={{ maxWidth: 680, textAlign: "center" }}>

@@ -12,7 +12,7 @@ export default function Portfolio() {
   )
 
   return (
-    <Box id="portfolio" py={100} style={{ background: '#000', borderTop: '1px solid rgba(10,247,235,0.08)' }}>
+    <Box id="portfolio" py={100} style={{ background: '#000' }}>
       <Container size="lg">
         <SectionTitle eyebrow="Projects" title="My Projects" />
 

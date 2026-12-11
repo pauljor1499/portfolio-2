@@ -14,7 +14,7 @@ const infoItems = [
 
 export default function About() {
   return (
-    <Box id="about" py={100} style={{ background: '#000', borderTop: '1px solid rgba(10,247,235,0.08)' }}>
+    <Box id="about" py={100} style={{ background: '#000' }}>
       <Container size="lg">
         <SectionTitle eyebrow="About" title="Get to know me" />
 

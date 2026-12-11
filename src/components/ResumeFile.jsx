@@ -5,7 +5,7 @@ import { profile } from '../data/portfolioData'
 
 export default function ResumeFile() {
   return (
-    <Box id="resume_file" py={100} style={{ background: '#000', borderTop: '1px solid rgba(10,247,235,0.08)' }}>
+    <Box id="resume_file" py={100} style={{ background: '#000' }}>
       <Container size="lg">
         <SectionTitle eyebrow="File" title="My Resume" mb="lg" />
 

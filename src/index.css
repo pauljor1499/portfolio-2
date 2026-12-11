@@ -267,3 +267,35 @@ section {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
+
+/* fade the hero background in and out so it has no hard top or bottom edge */
+#home > canvas {
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+/* side background: one screen-high canvas that stays in view while the sections scroll past */
+.side-bg {
+  position: relative;
+}
+
+.side-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 240px, #000 calc(100% - 240px), transparent);
+}
+
+.side-bg-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* visible at the edges only, clear over the centred content */
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    transparent max(48px, calc(50% - 500px)),
+    transparent min(calc(100% - 48px), calc(50% + 500px)),
+    #000
+  );
+}

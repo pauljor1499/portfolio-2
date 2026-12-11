@@ -7,6 +7,7 @@ import ResumeFile from './components/ResumeFile'
 import Portfolio from './components/Portfolio'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import SideBackground from './components/SideBackground'
 import ScrollProgress from './components/ScrollProgress'
 import useScrollReveal from './useScrollReveal'
 
@@ -17,11 +18,13 @@ export default function App() {
       <ScrollProgress />
       <Navbar />
       <Hero />
-      <About />
-      <Resume />
-      <Portfolio />
-      <Contact />
-      <ResumeFile />
+      <SideBackground>
+        <About />
+        <Resume />
+        <Portfolio />
+        <Contact />
+        <ResumeFile />
+      </SideBackground>
       <Footer />
     </Box>
   )
