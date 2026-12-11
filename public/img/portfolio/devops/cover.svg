@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="monospace" font-size="24" text-anchor="middle">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#06383a"/><stop offset="1" stop-color="#050607"/></radialGradient></defs>
+  <rect width="720" height="440" fill="url(#g)"/>
+  <path d="M130 220H360L590 130M360 220L590 310" fill="none" stroke="#0af7eb" stroke-width="3" stroke-dasharray="8 8" opacity="0.6"/>
+  <rect x="40" y="178" width="180" height="84" rx="16" fill="#0d0d0f" stroke="#0af7eb" stroke-width="2"/>
+  <text x="130" y="228" fill="#f8f9fa">GitHub</text>
+  <rect x="270" y="178" width="180" height="84" rx="16" fill="#0d0d0f" stroke="#0af7eb" stroke-width="2"/>
+  <text x="360" y="228" fill="#f8f9fa">Docker</text>
+  <rect x="500" y="88" width="180" height="84" rx="16" fill="#0d0d0f" stroke="#0af7eb" stroke-width="2"/>
+  <text x="590" y="138" fill="#f8f9fa">DigitalOcean</text>
+  <rect x="500" y="268" width="180" height="84" rx="16" fill="#0d0d0f" stroke="#0af7eb" stroke-width="2"/>
+  <text x="590" y="318" fill="#f8f9fa">IONOS VPS</text>
+</svg>

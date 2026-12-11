@@ -4,15 +4,16 @@
 
 | Element | Look |
 | --- | --- |
-| Filters | Centred chips in mono, 10px apart, 50px below; selected is solid cyan |
+| Filters | All, Web Dev, UI/UX, Mobile Dev, Wordpress, DevOps, QA Automation. Centred chips in mono, 10px apart, 50px below; selected is solid cyan |
 | Grid | 1 / 2 (768px) / 3 (1200px) columns, 20px gap |
 | Card | dark.8, dark.4 border, 16px padding, image flush to the top edges |
 | Image | 220px tall, cover, 20% grayscale; hover zooms to 108% in full color (350ms) |
 | Text | Title (weight 600), then tag in 14px cyan mono |
+| Concept badge | Small cyan outline badge under the title of projects not built yet; those are left out of the tech dialogs |
 
 ## Checklist
 
-- [ ] Ten cards under All; each filter narrows the list
+- [ ] Twenty-six cards under All, thirteen of them badged Concept; every filter shows at least three; each filter narrows the list
 - [ ] Newly filtered cards still fade in
 
 ## Source (use exactly as written)
@@ -21,7 +22,7 @@
 
 ````jsx
 import { useState, useMemo } from 'react'
-import { Box, Container, Chip, Group, SimpleGrid, Card, Text } from '@mantine/core'
+import { Box, Container, Chip, Group, SimpleGrid, Card, Text, Badge } from '@mantine/core'
 import SectionTitle from './SectionTitle'
 import { filters, projects } from '../data/portfolioData'
 
@@ -61,6 +62,11 @@ export default function Portfolio() {
               <Text fw={600} c="gray.0" mt="md">
                 {project.title}
               </Text>
+              {project.concept && (
+                <Badge variant="outline" color="cyan.4" size="sm" mt={4}>
+                  Concept
+                </Badge>
+              )}
               <Text fz="sm" c="cyan.4" mt={2} className="mono">
                 {project.tag}
               </Text>

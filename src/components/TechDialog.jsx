@@ -8,7 +8,7 @@ function findUsage({ match }) {
     jobs: experience
       .map((job) => ({ ...job, bullets: job.bullets.filter((bullet) => match.test(bullet)) }))
       .filter((job) => job.bullets.length),
-    work: projects.filter((project) => match.test(project.tag)),
+    work: projects.filter((project) => !project.concept && match.test(project.tag)),
   }
 }
 

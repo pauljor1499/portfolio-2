@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Box, Container, Chip, Group, SimpleGrid, Card, Text } from '@mantine/core'
+import { Box, Container, Chip, Group, SimpleGrid, Card, Text, Badge } from '@mantine/core'
 import SectionTitle from './SectionTitle'
 import { filters, projects } from '../data/portfolioData'
 
@@ -39,6 +39,11 @@ export default function Portfolio() {
               <Text fw={600} c="gray.0" mt="md">
                 {project.title}
               </Text>
+              {project.concept && (
+                <Badge variant="outline" color="cyan.4" size="sm" mt={4}>
+                  Concept
+                </Badge>
+              )}
               <Text fz="sm" c="cyan.4" mt={2} className="mono">
                 {project.tag}
               </Text>

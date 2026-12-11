@@ -84,7 +84,7 @@ Centred: a small uppercase, widely spaced cyan mono eyebrow like `// ABOUT`, the
 - Each entry: title, period in cyan mono, place in italic gray, then a description or bullet list
 
 ### 6. Projects: "My Projects"
-- Centred filter chips: All, Web Dev, UI/UX, Mobile Dev, Wordpress. The selected chip is solid cyan
+- Centred filter chips: All, Web Dev, UI/UX, Mobile Dev, Wordpress, DevOps, QA Automation. The selected chip is solid cyan
 - Card grid: 1, 2, then 3 columns
 - Each card: 220px cover image across the top, project title, tech tag in cyan mono
 - Images are slightly desaturated; on hover they zoom to 108% and regain full color

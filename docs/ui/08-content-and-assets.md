@@ -6,13 +6,29 @@ All text and links come from `src/data/portfolioData.js`. This includes personal
 
 - `public/favicon.jpg`
 - `public/files/Paul_Jor_Resume.pdf`
+- `public/img/portfolio/api-tests/cover.svg`
+- `public/img/portfolio/banking-design/cover.svg`
+- `public/img/portfolio/booking/cover.svg`
+- `public/img/portfolio/chat/cover.svg`
+- `public/img/portfolio/checkout-tests/cover.svg`
 - `public/img/portfolio/cloudspry/cloudspry.png`
+- `public/img/portfolio/containers/cover.svg`
+- `public/img/portfolio/devops/cover.svg`
 - `public/img/portfolio/ecommerce-ar/1.JPG`
 - `public/img/portfolio/ecommerce/1.png`
 - `public/img/portfolio/employee-management/1.png`
 - `public/img/portfolio/eruditiontx/eruditiontx.png`
+- `public/img/portfolio/expense/cover.svg`
+- `public/img/portfolio/food-design/cover.svg`
+- `public/img/portfolio/homeschool/cover.svg`
+- `public/img/portfolio/inventory/cover.svg`
 - `public/img/portfolio/mathmatters/landing-page.PNG`
+- `public/img/portfolio/monitoring/cover.svg`
 - `public/img/portfolio/phonebook/1.jpg`
+- `public/img/portfolio/quiz/cover.svg`
+- `public/img/portfolio/restaurant/cover.svg`
+- `public/img/portfolio/task-board/cover.svg`
+- `public/img/portfolio/testing/cover.svg`
 - `public/img/portfolio/ui-ux/coffee.png`
 - `public/img/portfolio/wordpress/fitness/wordpress3.png`
 - `public/img/portfolio/wordpress/nikke/wordpress2.png`
@@ -231,12 +247,17 @@ export const filters = [
   { value: 'ui-ux', label: 'UI/UX' },
   { value: 'mobile-dev', label: 'Mobile Dev' },
   { value: 'wordpress', label: 'Wordpress' },
+  { value: 'devops', label: 'DevOps' },
+  { value: 'qa', label: 'QA Automation' },
 ]
 
 export const projects = [
   { title: 'CloudSpry', tag: 'React + TypeScript + Django REST + AWS + Auth0', category: 'web-dev', img: '/img/portfolio/cloudspry/cloudspry.png' },
   { title: 'EruditionTX', tag: 'React + FastAPI + PostgreSQL + Docker + Playwright', category: 'web-dev', img: '/img/portfolio/eruditiontx/eruditiontx.png' },
   { title: 'MathMatters', tag: 'React + TypeScript + FastAPI + PostgreSQL', category: 'web-dev', img: '/img/portfolio/mathmatters/landing-page.PNG' },
+  { title: 'Homeschool Application', tag: 'React + TypeScript + FastAPI + PostgreSQL + Playwright', category: 'web-dev', img: '/img/portfolio/homeschool/cover.svg' },
+  { title: 'Cloud Infrastructure & Deployment Automation', tag: 'Docker + GitHub Actions + DigitalOcean + IONOS VPS', category: 'devops', img: '/img/portfolio/devops/cover.svg' },
+  { title: 'UI & API Test Automation', tag: 'Playwright + Python + Postman', category: 'qa', img: '/img/portfolio/testing/cover.svg' },
   { title: 'Nikke Ecommerce Site', tag: 'VueJS + Vuex + SCSS', category: 'web-dev', img: '/img/portfolio/ecommerce/1.png' },
   { title: 'Employee Management System', tag: 'Angular + SCSS', category: 'web-dev', img: '/img/portfolio/employee-management/1.png' },
   { title: 'Ecommerce Site', tag: 'Wordpress + WooCommerce', category: 'wordpress', img: '/img/portfolio/wordpress/nikke/wordpress2.png' },
@@ -244,6 +265,20 @@ export const projects = [
   { title: 'Dark Coffee', tag: 'Figma', category: 'ui-ux', img: '/img/portfolio/ui-ux/coffee.png' },
   { title: 'Android Ecommerce AR App', tag: 'Java + Kotlin + Augmented Reality', category: 'mobile-dev', img: '/img/portfolio/ecommerce-ar/1.JPG' },
   { title: 'Phonebook', tag: 'Flutter', category: 'mobile-dev', img: '/img/portfolio/phonebook/1.jpg' },
+  // concept: an idea not built yet. Delete the flag once the project is real.
+  { title: 'Task Management Board', tag: 'React + Node + Express + MongoDB', category: 'web-dev', img: '/img/portfolio/task-board/cover.svg', concept: true },
+  { title: 'Inventory & Sales Dashboard', tag: 'Angular + NestJS + MySQL + Swagger', category: 'web-dev', img: '/img/portfolio/inventory/cover.svg', concept: true },
+  { title: 'Appointment Booking System', tag: 'VueJS + FastAPI + PostgreSQL + Docker', category: 'web-dev', img: '/img/portfolio/booking/cover.svg', concept: true },
+  { title: 'Expense Tracker App', tag: 'Flutter + Node + Express + MongoDB', category: 'mobile-dev', img: '/img/portfolio/expense/cover.svg', concept: true },
+  { title: 'Real-Time Chat App', tag: 'React + Node + Express + MongoDB', category: 'web-dev', img: '/img/portfolio/chat/cover.svg', concept: true },
+  { title: 'Online Quiz Platform', tag: 'React + Tailwind CSS + FastAPI + PostgreSQL', category: 'web-dev', img: '/img/portfolio/quiz/cover.svg', concept: true },
+  { title: 'Food Delivery App Design', tag: 'Figma + Adobe CC', category: 'ui-ux', img: '/img/portfolio/food-design/cover.svg', concept: true },
+  { title: 'Restaurant Website', tag: 'Wordpress + WooCommerce', category: 'wordpress', img: '/img/portfolio/restaurant/cover.svg', concept: true },
+  { title: 'Mobile Banking App Design', tag: 'Figma', category: 'ui-ux', img: '/img/portfolio/banking-design/cover.svg', concept: true },
+  { title: 'Containerized Microservices Setup', tag: 'Docker + GitHub Actions + Node', category: 'devops', img: '/img/portfolio/containers/cover.svg', concept: true },
+  { title: 'Server Monitoring Dashboard', tag: 'Docker + DigitalOcean + Python', category: 'devops', img: '/img/portfolio/monitoring/cover.svg', concept: true },
+  { title: 'E-commerce Checkout Test Suite', tag: 'Playwright + Cypress', category: 'qa', img: '/img/portfolio/checkout-tests/cover.svg', concept: true },
+  { title: 'API Regression Test Suite', tag: 'Postman + Newman + GitHub Actions', category: 'qa', img: '/img/portfolio/api-tests/cover.svg', concept: true },
 ]
 
 export const contact = [
